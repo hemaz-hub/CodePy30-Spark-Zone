@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070B1A"><title>HemaZHub · CodePy 30</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main id="login" class="center"><div class="login"><div class="logo">HH</div><h1>HemaZHub</h1><p class="mu">CodePy 30 · Learn. Code. Build. Grow.</p>
+<form id="lf" class="stack"><label for="lem">Email address</label><input type="email" id="lem" autocomplete="username" required><label for="lpw">Password</label><input type="password" id="lpw" autocomplete="current-password" required><button class="bt" type="submit">Sign in</button><button class="bt o" id="forgot" type="button">Forgot password?</button></form><p id="msg" class="mu" role="status"></p></div></main>
+<div id="app" class="app hide">
+<nav class="sb"><div class="brand">HEMAZ HUB <small>CODEPY 30</small></div><button data-view="home" class="on">Home</button><button data-view="calendar">Calendar</button><button data-view="skilllabs">CodePy Skill Lab</button><button data-view="progress">My Analytics</button><button data-view="doubts">Ask a Doubt <span id="doubtBadge" class="tag hide"></span></button><div class="sp"></div><button id="theme">Switch to light</button><button id="signout">Sign out</button></nav>
+<main class="mn">
+<header class="top"><div><div class="eyebrow">CODEPY 30 · YOUR LEARNING SPACE</div><h1 id="hello">Welcome!</h1><div class="mu" id="welcomeSub">Your progress, one day at a time.</div></div><span class="tag" id="daytag">CodePy Aspirant</span></header>
+<div id="previewBar" class="notice hide" role="status"></div><div id="appErr" class="notice err-banner hide" role="alert"></div>
+<section id="v-home" class="view stack">
+ <div class="hero-card"><div><div class="eyebrow">YOUR PYTHON LEARNING JOURNEY</div><h2 id="heroTitle">Welcome to CodePy 30</h2><p class="mu" id="heroText">Learn with consistency. Practise with honesty. Grow with confidence.</p></div><div class="progress-track"><div id="courseProgress" class="progress-fill"></div></div><div class="row-between"><span class="mu" id="courseProgressText">Your course progress</span><strong id="dayPill">Starts 27 Dec</strong></div></div>
+ <div class="grid2">
+  <section class="cd"><div class="ch">LIVE CLASSROOM</div><div class="cb" id="liveCard"><img id="liveThumb" class="session-thumb hide" alt="Today’s CodePy session thumbnail"><span class="eyebrow">GOOGLE MEET</span><h2 id="liveTitle">Today's live session</h2><p class="mu" id="liveInfo">Your mentor will publish the session link here.</p><div class="row-between"><span class="tag" id="liveStatus">Not published</span><span class="mu">6:30–8:30 PM</span></div><a id="liveBtn" class="bt disabled-link" aria-disabled="true">Attend Live Class</a></div></section>
+  <section class="cd"><div class="ch">COURSE CALENDAR</div><div class="cb"><div class="calendar-mini-head"><strong id="miniMonth">December 2026</strong><button class="bt o small" data-open="calendar">Open calendar</button></div><div id="miniCalendar" class="mini-calendar"></div><div class="legend"><span><i class="dot today-dot"></i> Today</span><span><i class="dot holiday-dot"></i> Holiday</span><span><i class="dot class-dot"></i> Class</span></div></div></section>
+ </div>
+ <section class="cd"><div class="ch">TODAY'S LEARNING TASKS</div><div class="cb"><div id="holidayNotice" class="notice hide"></div><div id="dayTaskHeader" class="row-between"><div><h2 id="taskTitle">Your learning tasks</h2><p class="mu" id="taskSub">Complete them at your own pace. Consistency matters more than rushing.</p></div><span class="tag" id="taskDate"></span></div>
+  <div id="window72Banner" class="notice hide" role="status"></div>
+  <div class="task-grid" id="taskGrid">
+   <article class="task-card"><img id="recordThumb" class="record-thumb hide" alt="Recorded session thumbnail"><div class="task-icon">▶</div><div><b>Watch Recorded Session</b><p class="mu">Your 72-hour recording window.</p></div><a id="recordBtn" class="bt o disabled-link" aria-disabled="true">Watch Session</a><span id="recordState" class="mu task-state">Not published</span></article>
+   <article class="task-card"><div class="task-icon">▤</div><div><b>Session Notes</b><p class="mu">Review the concepts from class.</p></div><a id="notesBtn" class="bt o disabled-link" aria-disabled="true">Open Notes</a></article>
+   <article class="task-card"><div class="task-icon">⌘</div><div><b>Assignments (Up to 8 · 5 Marks Each)</b><p class="mu">Opens a full code workspace · real Python checking · your 1st Submit is your official mark.</p></div><button class="bt o small" id="openAssignBtn" type="button">Open Assignments</button><span id="assignBadge" class="mu task-state">Ready</span></article>
+   <article class="task-card"><div class="task-icon">✓</div><div><b>Daily Quiz (Up to 15 Questions)</b><p class="mu">Retakes allowed · 1st attempt counts as final score.</p></div><button class="bt o small" id="openQuizBtn" type="button">Start Quiz</button><span id="quizBadge" class="mu task-state">Ready</span></article>
+   <article class="task-card"><div class="task-icon">⚡</div><div><b>Coding Challenge (10 Marks · 1 Attempt)</b><p class="mu">Code workspace · Run as often as you like · Submit once, graded by your mentor.</p></div><button class="bt o small" id="openChallengeBtn" type="button">Open Challenge</button><span id="challengeBadge" class="mu task-state">1 Attempt Only</span></article>
+  </div>
+  <div id="activityPanel" class="notice hide" style="display:flex;flex-direction:column;gap:12px"></div>
+  <p class="mu small-note">There are no hard deadlines for learning tasks. Try to complete today's work before the next live class, but learn at a steady pace.</p></div></section>
+ <section class="cd"><div class="ch">CODEPY SKILL LAB</div><div class="cb"><div class="row-between"><div><h2>Train your coding mind</h2><p class="mu">Five spaces. Five ways to sharpen your skills.</p></div><button class="bt" data-open="skilllabs">Explore all 5 labs →</button></div><div class="lab-strip"><span>⚡ Code Sprint</span><span>🧠 Brain Gym</span><span>🐞 Bug Hunter</span><span>◇ Logic Lab</span><span>⌕ Code Detective</span></div></div></section>
+</section>
+<section id="v-calendar" class="view stack hide"><section class="cd"><div class="ch">DECEMBER 2026 – JANUARY 2027</div><div class="cb"><div class="calendar-nav"><button class="bt o small" id="prevMonth">← Previous</button><h2 id="calendarMonth">December 2026</h2><button class="bt o small" id="nextMonth">Next →</button></div><div id="fullCalendar" class="full-calendar"></div><div class="legend"><span><i class="dot today-dot"></i> Today</span><span><i class="dot holiday-dot"></i> Holiday</span><span><i class="dot class-dot"></i> Working day</span></div><div id="calendarDetail" class="notice">Select a date to see its schedule and pending-work reminder.</div></div></section></section>
+<section id="v-skilllabs" class="view stack hide"><div class="section-intro"><div class="eyebrow">PRACTISE BEYOND THE LESSONS</div><h2>Explore all 5 Skill Labs</h2><p class="mu">Additional practice spaces to strengthen thinking, logic and coding confidence. These are separate from your daily course tasks.</p></div><div class="labs-grid">
+<article class="lab-card" data-lab="bug" tabindex="0" role="button"><img src="assets/skill-lab-2.webp" alt="Detective with a magnifying glass finding bugs on a screen" loading="lazy"><div class="lab-body"><h3>Bug Hunter</h3><p>Find errors, understand why programs fail and practise debugging step by step.</p><span class="tag">Debugging skills</span></div></article>
+<article class="lab-card" data-lab="brain" tabindex="0" role="button"><img src="assets/skill-lab-3.webp" alt="Glowing brain with puzzles, a dumbbell and a lightbulb" loading="lazy"><div class="lab-body"><h3>Brain Gym</h3><p>Build logical thinking, pattern recognition, memory and problem-solving ability.</p><span class="tag">Thinking skills</span></div></article>
+<article class="lab-card" data-lab="logic" tabindex="0" role="button"><img src="assets/skill-lab-4.webp" alt="Student thinking through a flowchart beside a chess piece" loading="lazy"><div class="lab-body"><h3>Logic Lab</h3><p>Turn real-world problems into clear steps, algorithms and programming logic.</p><span class="tag">Logic building</span></div></article>
+<article class="lab-card" data-lab="detective" tabindex="0" role="button"><img src="assets/skill-lab-5.webp" alt="Student studying code diagrams under a glowing brain and scales of logic" loading="lazy"><div class="lab-body"><h3>Code Detective</h3><p>Predict outputs, inspect unfamiliar programs and discover how code behaves.</p><span class="tag">Code analysis</span></div></article>
+<article class="lab-card" data-lab="sprint" tabindex="0" role="button"><img src="assets/skill-lab-1.webp" alt="Student coding fast beside a stopwatch" loading="lazy"><div class="lab-body"><h3>Code Sprint</h3><p>Improve coding fluency, speed and accuracy through focused timed exercises.</p><span class="tag">Coding fluency</span></div></article>
+</div><div class="banner-lab"><img src="assets/skill-lab-6.webp" alt="Student climbing a stack of books towards the Python logo" loading="lazy" style="object-position:center 30%"><div><h3>Small practice. Strong foundations.</h3><p>Skill Labs will grow with the concepts taught in CodePy 30. Start simple and progress gradually.</p></div></div></section>
+<section id="v-lab" class="view stack hide"><div class="row-between"><button class="bt o small" id="labBack" type="button">← All labs</button><span class="tag" id="labKind"></span></div><div class="section-intro"><div class="eyebrow">SKILL LAB · PRACTICE</div><h2 id="labTitle"></h2><p class="mu" id="labDesc"></p></div><div id="labUnits" class="chips"></div><section class="cd"><div class="ch" id="labUnitName">Choose a unit</div><div class="cb" id="labBody"></div></section></section>
+<section id="v-progress" class="view stack hide"><div class="section-intro"><div class="eyebrow">YOUR PRIVATE PERFORMANCE SPACE</div><h2>My Analytics</h2><p class="mu">Only you can see your individual learning statistics. Official marks are your first quiz attempt, your first assignment check and mentor-graded challenges.</p></div><div class="grid2"><div class="cd"><div class="ch">OVERALL SCORE</div><div class="cb"><div class="big-number" id="analyticsCompletion">0%</div><p class="mu" id="analyticsNote">Official marks earned out of the marks attempted so far.</p></div></div><div class="cd"><div class="ch">YOUR LEARNING RECORD</div><div class="cb"><p>Assignments: <b id="aStat">Not started</b></p><p>Quizzes: <b id="qStat">Not started</b></p><p>Challenges: <b id="cStat">Not started</b></p><p>Live / recording: <b id="lStat">Not started</b></p></div></div></div></section>
+<section id="v-doubts" class="view stack hide"><section class="cd"><div class="ch">ASK A DOUBT · YOUR MENTOR</div><div class="cb stack"><p class="mu">Ask your mentor anything about the course. Your mentor reads every doubt and replies here. Replies are not instant, so check back later. If your doubt is about code, paste the code too.</p><label for="doubtText">Your doubt</label><textarea id="doubtText" rows="5" class="qbox" maxlength="2000" placeholder="Type your doubt here..."></textarea><div class="row-between"><span class="mu small-note" id="doubtCount">0 / 2000</span><button class="bt" id="doubtSend" type="button">Send to mentor</button></div><p id="doubtMsg" class="mu" role="status"></p></div></section><section class="cd"><div class="ch">YOUR DOUBTS &amp; REPLIES</div><div class="cb stack" id="doubtList"><p class="mu">Loading…</p></div></section></section>
+</main></div>
+<div id="studio" class="studio hide" role="dialog" aria-modal="true" aria-labelledby="stTitle" data-pane="problem">
+  <header class="st-top">
+    <button type="button" class="bt o small" id="stClose">← Back</button>
+    <div class="st-title" id="stTitle"></div>
+    <nav class="st-nav" id="stNav" aria-label="Choose assignment"></nav>
+    <span class="tag" id="stMarks"></span>
+  </header>
+  <div class="st-tabs" role="tablist" aria-label="Workspace panels"><button type="button" role="tab" id="stTabProblem" aria-selected="true">Problem</button><button type="button" role="tab" id="stTabCode" aria-selected="false">Code</button></div>
+  <div class="st-main">
+    <section class="st-left" id="stLeft" aria-label="Problem"></section>
+    <section class="st-right" aria-label="Code editor">
+      <div class="st-tool"><span class="tag">Python 3</span><div class="chips"><span class="mu small-note st-hint">Tab = indent · Esc, then Tab = leave the editor</span><button type="button" class="bt o small" id="stReset">↺ Reset</button></div></div>
+      <div class="st-editor"><pre class="st-gutter" id="stGutter" aria-hidden="true">1</pre><textarea id="stCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python code editor"></textarea></div>
+      <details class="st-input"><summary>Input for Run Code</summary><textarea id="stInput" class="qbox" rows="2" spellcheck="false" aria-label="Input for Run Code, one value per line" placeholder="One value per line, for each input() call"></textarea></details>
+    </section>
+  </div>
+  <footer class="st-bottom">
+    <div class="st-console-h">Console / Output</div>
+    <pre id="stOut" role="log" aria-live="polite" tabindex="0">Press “Run Code” to see your program’s output here.</pre>
+    <div class="st-actions"><span class="mu st-engine" id="stEngine"></span><button type="button" class="bt o" id="stRun">▶ Run Code</button><button type="button" class="bt" id="stSubmit">Submit</button></div>
+  </footer>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script><script src="pyrunner.js"></script><script src="analytics.js"></script>
+<script>
+if(!window.hhAuth||!window.hhDb){alert('Firebase is not configured. Add your Firebase Web App settings in firebase-config.js.');throw new Error('Firebase unavailable')}
+const $=id=>document.getElementById(id), HOLIDAYS={'2026-12-31':'New Year break','2027-01-01':'New Year break','2027-01-13':'Sankranti holiday','2027-01-14':'Sankranti holiday','2027-01-15':'Sankranti holiday','2027-01-16':'Sankranti holiday'};
+const allDates=[];for(let t=Date.UTC(2026,11,27);t<=Date.UTC(2027,0,31);t+=86400000){let d=new Date(t).toISOString().slice(0,10);if(!HOLIDAYS[d])allDates.push(d)}
+let clockOffset=0;const nowD=()=>new Date(Date.now()+clockOffset);const istDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(nowD());
+const dateFmt=d=>new Date(d+'T12:00:00+05:30').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kolkata'});
+let user=null,profile={},schedule={},course={},progressData={},monthCursor=new Date(2026,11,1),selectedDate=istDate(),activeKey='';
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Switch to light':'Switch to dark';try{localStorage.setItem('hh-theme',t)}catch(e){}}
+let th='dark';try{th=localStorage.getItem('hh-theme')||'dark'}catch(e){}setTheme(th);$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('lf').onsubmit=e=>{e.preventDefault();$('msg').textContent='Signing in...';hhAuth.signInWithEmailAndPassword($('lem').value.trim(),$('lpw').value).catch(()=>{$('msg').textContent='Email or password is incorrect.'})};$('forgot').onclick=()=>{let e=$('lem').value.trim();if(!e){$('msg').textContent='Enter your email first.';return}hhAuth.sendPasswordResetEmail(e).then(()=>$('msg').textContent='If registered, a reset email has been sent.').catch(()=>$('msg').textContent='Could not send reset email.')};$('signout').onclick=()=>hhAuth.signOut();
+const previewParam=new URLSearchParams(location.search).get('preview');
+function showErr(m){const b=$('appErr');b.textContent=m;b.classList.remove('hide')}
+function setupPreview(){clockOffset=0;$('previewBar').classList.add('hide');let p=previewParam;if(!p||profile.tester!==true)return;if(/^\d{4}-\d{2}-\d{2}$/.test(p))p+='T19:10';if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(p))return;const t=new Date(p+':00+05:30');if(isNaN(t))return;clockOffset=t.getTime()-Date.now();selectedDate=istDate();monthCursor=new Date(+selectedDate.slice(0,4),+selectedDate.slice(5,7)-1,1);const bar=$('previewBar');bar.textContent='PREVIEW MODE (test account only): the portal is pretending it is '+p.replace('T',' ')+' India time. Real students never see this.';bar.classList.remove('hide')}
+hhAuth.onAuthStateChanged(async u=>{if(!u){user=null;$('app').classList.add('hide');$('login').classList.remove('hide');return}try{let a=await hhDb.collection('allowed').doc(u.email.toLowerCase()).get();if(!a.exists){$('msg').textContent='This email is not approved for CodePy 30 yet.';await hhAuth.signOut();return}user=u;profile=a.data()||{};setupPreview();$('login').classList.add('hide');$('app').classList.remove('hide');let n=profile.name||u.displayName||u.email.split('@')[0];$('hello').textContent='Hello, '+n+'!';$('welcomeSub').textContent='Welcome to your CodePy 30 learning space.';try{await loadCourse()}catch(err){console.error(err);showErr('Could not load your course data ('+(err.code||err.message)+'). Please refresh the page. If it continues, contact HemaZHub.')}}catch(e){console.error(e);$('msg').textContent='Could not load your student profile. Please try again.'}});
+/* Label this student's progress record so the admin can tell whose it is. Never blocks the portal. */
+function tagProgressOwner(){const email=(user.email||'').toLowerCase(),name=profile.name||user.displayName||email;if(progressData.email===email&&progressData.name===name)return;progressData={...progressData,email,name};hhDb.collection('progress').doc(user.uid).set({email,name},{merge:true}).catch(e=>console.warn('Progress label:',e))}
+async function loadCourse(){let [s,c,p]=await Promise.all([hhDb.collection('schedule').get(),hhDb.collection('config').doc('course').get(),hhDb.collection('progress').doc(user.uid).get()]);schedule={};s.forEach(d=>schedule[d.id]=d.data());course=c.exists?c.data():{};progressData=p.exists?p.data():{};tagProgressOwner();renderHome();renderCalendars();renderAnalytics(progressData);refreshDoubtBadge();}
+function dayForDate(d){return allDates.indexOf(d)+1}
+function currentDay(){
+  let today=istDate();
+  let i=allDates.indexOf(today);
+  if(i>=0) return i+1;
+  let prev=allDates.filter(x=>x<=today);
+  return prev.length?allDates.indexOf(prev[prev.length-1])+1:0;
+}
+
+
+function getActive72hItems(now){
+  const items=[];
+  Object.keys(schedule).forEach(k=>{
+    if(!/^([1-9]|[12]\d|30)$/.test(k))return;
+    const d=schedule[k]||{};
+    const rel=d.releaseAt&&d.releaseAt.toDate?d.releaseAt.toDate():(d.releaseAt?new Date(d.releaseAt):null);
+    const exp=d.expiresAt&&d.expiresAt.toDate?d.expiresAt.toDate():(d.expiresAt?new Date(d.expiresAt):(rel?new Date(rel.getTime()+72*3600000):null));
+    if(rel && exp && now>=rel && now<exp && d.recordingPublished!==false){
+      const hoursLeft=Math.max(0,Math.ceil((exp-now)/3600000));
+      items.push({key:k,topic:d.topic||('Day '+k),youtubeUrl:d.youtubeUrl||'',notesUrl:d.notesUrl||'',hoursLeft});
+    }
+  });
+  return items;
+}
+
+function renderHome(){
+  let today=istDate(), day=currentDay(), isHoliday=!!HOLIDAYS[today], now=nowD();
+  activeKey=day?String(day):'';
+  let data=schedule[activeKey]||{};
+  $('daytag').textContent=day?'Day '+day+' of 30':'Course starts 27 Dec';
+  $('heroTitle').textContent=day?'Day '+day+' · '+(data.topic||'Your learning journey'):'Your CodePy 30 journey starts soon';
+  $('heroText').textContent=isHoliday?'Enjoy your break. Use it for pending practice only if you need to.':'Learn with consistency. Practise with honesty. Grow with confidence.';
+  $('dayPill').textContent=day?'Day '+day+' / 30':'Starts 27 Dec';
+  $('courseProgress').style.width=Math.max(0,Math.min(100,day/30*100))+'%';
+  $('courseProgressText').textContent=Math.round(day/30*100)+'% of the 30-day course calendar';
+  $('taskTitle').textContent=day?'Day '+day+' learning tasks':'Your learning tasks';
+  $('taskDate').textContent=day?dateFmt(today):'Before course start';
+  $('taskSub').textContent="No hard deadlines. Try to complete today's work before the next live class, at a comfortable pace.";
+
+  let notice=$('holidayNotice');
+  if(isHoliday){notice.classList.remove('hide');let pending=profile.pendingTaskCount||0;notice.innerHTML='<b>'+HOLIDAYS[today]+' · No regular live class today.</b><p>'+(pending>0?'Use this break to complete your pending assignments, quizzes or challenges.':'You are up to date. Enjoy your break and we will see you in the next session!')+'</p>'}else notice.classList.add('hide');
+
+  const w72=getActive72hItems(now), wBox=$('window72Banner');
+  if(w72.length){
+    wBox.classList.remove('hide');
+    wBox.innerHTML='<b>72-Hour Active Window:</b> '+w72.map(it=>`${it.topic} (${it.hoursLeft}h left in 72h window)`).join(' · ');
+  } else {
+    wBox.classList.add('hide');
+  }
+
+  let liveUrl=allDates.includes(today)?(data.meetLink||course.meetLink||''):'';
+  let thumb=data.thumbnailUrl||data.thumbnailData||'';
+  ['liveThumb','recordThumb'].forEach(id=>{let im=$(id);if(thumb){if(im._s!==thumb){im.src=thumb;im._s=thumb}im.classList.remove('hide')}else{im.removeAttribute('src');im._s='';im.classList.add('hide')}});
+  // Live class runs 6:30-8:30 PM IST; the Attend Live button is open for exactly that window.
+  let start=new Date(today+'T18:30:00+05:30'),end=new Date(today+'T20:30:00+05:30');
+  let liveOpen=allDates.includes(today)&&!!liveUrl&&now>=start&&now<=end;
+  $('liveTitle').textContent=day?'Day '+day+' · '+(data.topic||'Live Python session'):'Upcoming live session';
+  $('liveInfo').textContent=liveUrl?(liveOpen?'Your live classroom is open. Join your mentor.':'Live class is scheduled for 6:30–8:30 PM. The button opens during class time.'):'The admin has not published the Google Meet link yet.';
+  $('liveStatus').textContent=liveOpen?'Join window open':liveUrl?'Scheduled':'Not published';
+  if(!allDates.includes(today)){$('liveInfo').textContent=isHoliday?'No live class today (holiday).':(today<allDates[0]?'Live classes begin on 27 December 2026.':'No live class today.');$('liveStatus').textContent='No class today'}
+  setLink($('liveBtn'),liveOpen?liveUrl:'', 'Attend Live Class');$('liveBtn').classList.toggle('disabled-link',!liveOpen);
+
+  let recUrl=data.youtubeUrl||'',release=data.releaseAt&&data.releaseAt.toDate?data.releaseAt.toDate():(data.releaseAt?new Date(data.releaseAt):null),expires=data.expiresAt&&data.expiresAt.toDate?data.expiresAt.toDate():(data.expiresAt?new Date(data.expiresAt):(release?new Date(release.getTime()+72*3600000):null));
+  let recOpen=!!recUrl&&release&&now>=release&&expires&&now<expires&&data.recordingPublished!==false;
+  $('recordState').textContent=recOpen?'Available · '+Math.max(0,Math.ceil((expires-now)/3600000))+'h left':recUrl&&expires&&now>=expires?'Session closed · 72-hour access expired':'Not published';
+  setLink($('recordBtn'),recOpen?recUrl:'','Watch Full Session');$('recordBtn').classList.toggle('disabled-link',!recOpen);
+  setLink($('notesBtn'),data.notesUrl||'','Open Notes');
+
+  const qCount=(data.quizQuestions||[]).length, aCount=(data.assignments||[]).length, hasCh=!!(data.challenge&&(data.challenge.title||data.challenge.prompt));
+  $('quizBadge').textContent=qCount?qCount+' Q · 1st attempt final':'Not added yet';
+  $('assignBadge').textContent=aCount?aCount+' task(s) · 5m each':'Not added yet';
+  $('challengeBadge').textContent=hasCh?'10m · 1 attempt only':'Not added yet';
+}
+
+function setLink(el,url,label){el.textContent=label;if(url){el.href=url;el.target='_blank';el.rel='noopener';el.classList.remove('disabled-link');el.removeAttribute('aria-disabled')}else{el.removeAttribute('href');el.removeAttribute('target');el.classList.add('disabled-link');el.setAttribute('aria-disabled','true')}}
+function monthName(d){return d.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
+function makeCalendar(container,month,mini=false){container.innerHTML='';let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();['S','M','T','W','T','F','S'].forEach(x=>{let h=document.createElement('span');h.className='weekday';h.textContent=x;container.append(h)});for(let i=0;i<first;i++)container.append(document.createElement('span'));for(let d=1;d<=count;d++){let iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,b=document.createElement('button');b.textContent=d;b.className='cal-day';if(HOLIDAYS[iso])b.classList.add('holiday');else if(allDates.includes(iso))b.classList.add('classday');if(iso===istDate())b.classList.add('today');if(iso===selectedDate)b.classList.add('selected');b.onclick=()=>{selectedDate=iso;renderCalendars();showCalendarDetail(iso)};container.append(b)}}
+function renderCalendars(){const mm=istDate()>='2027-01-01'?new Date(2027,0,1):new Date(2026,11,1);makeCalendar($('miniCalendar'),mm,true);$('miniMonth').textContent=monthName(mm);$('calendarMonth').textContent=monthName(monthCursor);makeCalendar($('fullCalendar'),monthCursor);showCalendarDetail(selectedDate)}
+function showCalendarDetail(d){
+  let no=dayForDate(d),data=schedule[String(no)]||{};
+  let msg=HOLIDAYS[d]?`${dateFmt(d)} — ${HOLIDAYS[d]}. No regular live class. If you have pending work, use the break to catch up. If you are up to date, enjoy your holiday.`:no>0?`${dateFmt(d)} — Day ${no}${data.topic?' · '+data.topic:''}. Live class: 6:30–8:30 PM. Recording availability: 72 hours after admin publication.`:'This date is outside the CodePy 30 schedule.';
+  $('calendarDetail').textContent=msg;
+}
+$('prevMonth').onclick=()=>{monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()-1,1);renderCalendars()};
+$('nextMonth').onclick=()=>{monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+1,1);renderCalendars()};
+
+const r2=hhAnalytics.r2;
+function officialMarks(it){return typeof it.officialMarks==='number'?it.officialMarks:(it.firstAttemptFullPass?5:0)}
+function renderAnalytics(p){
+  const {qE,qP,qDays,aE,aN,cE,cP,cN,cPending,pct}=hhAnalytics.computeStats(p);
+  $('analyticsCompletion').textContent=pct+'%';
+  $('aStat').textContent=aN?(r2(aE)+' / '+(aN*5)+' marks (1st check of '+aN+' assignment(s))'):'Not started';
+  $('qStat').textContent=qDays?(qE+' / '+qP+' marks (1st attempt, '+qDays+' day(s))'):'Not started';
+  $('cStat').textContent=(cN?(cE+' / '+cP+' marks graded'):'')+(cN&&cPending?' · ':'')+(cPending?cPending+' awaiting mentor':'')||'Not started';
+  $('lStat').textContent=p.attendanceSummary||'Tracked via session schedule';
+}
+
+function triggerCongratsBlast(container){
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const banner = document.createElement('div');
+  banner.className = 'notice';
+  banner.style.paddingTop = '20px';
+  banner.style.borderColor = 'var(--ok)';
+  banner.style.position = 'relative';
+  banner.style.overflow = 'hidden';
+  const title = document.createElement('b');
+  title.style.color = 'var(--ok)';
+  title.textContent = '🎉 Congratulations! All test cases passed!';
+  const sub = document.createElement('p');
+  sub.textContent = 'Awesome job! Your solution passed every test case.';
+  banner.append(title, sub);
+  if(!reduced){
+    const colors = ['var(--a1)','var(--a2)','var(--ok)'];
+    for(let i=0;i<18;i++){
+      const dot=document.createElement('span');
+      dot.setAttribute('aria-hidden','true');
+      dot.style.cssText=`position:absolute;top:${3+(i%3)*3}px;left:${(i*5.5)%96}%;width:6px;height:6px;border-radius:99px;background:${colors[i%colors.length]};opacity:0.9`;
+      banner.append(dot);
+    }
+  }
+  container.append(banner);
+}
+
+
+$('openQuizBtn').onclick=()=>renderQuizUI();
+function renderQuizUI(){
+  const panel=$('activityPanel'); panel.classList.remove('hide'); panel.innerHTML='';
+  const d=schedule[activeKey]||{}, qs=(d.quizQuestions||[]).slice(0,15);
+  const head=document.createElement('div'); head.className='row-between';
+  const h=document.createElement('h3'); h.textContent='Day '+activeKey+' · '+'Daily Quiz ('+qs.length+' / 15 Questions)';
+  const close=document.createElement('button'); close.type='button'; close.className='bt o small'; close.textContent='Close'; close.onclick=()=>panel.classList.add('hide');
+  head.append(h,close); panel.append(head);
+  if(!activeKey){noDayMsg(panel);return}
+
+  const savedQ=(progressData.quizzes||{})[activeKey];
+  if(savedQ && savedQ.firstScore!==undefined){
+    const info=document.createElement('div'); info.className='notice';
+    info.textContent='Official Final Score (1st Attempt): '+savedQ.firstScore+' / '+savedQ.total+' · Retakes allowed for practice without changing your 1st-attempt score.';
+    panel.append(info);
+  }
+  if(!qs.length){const p=document.createElement('p');p.className='mu';p.textContent='No quiz questions published for this day yet.';panel.append(p);return}
+
+  const selections=new Array(qs.length).fill(-1);
+  qs.forEach((q,qi)=>{
+    const box=document.createElement('div'); box.className='notice'; box.style.display='flex'; box.style.flexDirection='column'; box.style.gap='6px';
+    const pr=document.createElement('b'); pr.textContent=(qi+1)+'. '+q.prompt; box.append(pr);
+    (q.options||[]).forEach((opt,oi)=>{
+      const lbl=document.createElement('label'); lbl.className='check';
+      const rb=document.createElement('input'); rb.type='radio'; rb.name='qz_'+activeKey+'_'+qi; rb.value=oi;
+      rb.onchange=()=>{selections[qi]=oi};
+      const sp=document.createElement('span'); sp.textContent=opt;
+      lbl.append(rb,sp); box.append(lbl);
+    });
+    panel.append(box);
+  });
+
+  const subBtn=document.createElement('button'); subBtn.type='button'; subBtn.className='bt'; subBtn.style.alignSelf='flex-start'; subBtn.textContent='Submit Quiz Attempt';
+  const resBox=document.createElement('div'); resBox.className='notice hide';
+  subBtn.onclick=async()=>{
+    let score=0;
+    qs.forEach((q,qi)=>{if(selections[qi]===q.answer)score++});
+    const prevFirst=(progressData.quizzes&&progressData.quizzes[activeKey]&&progressData.quizzes[activeKey].firstScore!==undefined)?progressData.quizzes[activeKey].firstScore:score;
+    const isFirstAttempt=!(progressData.quizzes&&progressData.quizzes[activeKey]&&progressData.quizzes[activeKey].firstScore!==undefined);
+    resBox.classList.remove('hide');
+    resBox.textContent='Attempt Score: '+score+' / '+qs.length+'. '+(isFirstAttempt?'Recorded as your official 1st-attempt final score ('+score+' / '+qs.length+').':'Practice retake — your official final score remains your 1st attempt ('+prevFirst+' / '+qs.length+').');
+    if(user){
+      const nextQ={...(progressData.quizzes||{}),[activeKey]:{firstScore:prevFirst,lastScore:score,total:qs.length,attempts:((progressData.quizzes&&progressData.quizzes[activeKey]&&progressData.quizzes[activeKey].attempts)||0)+1}};
+      progressData={...progressData,quizzes:nextQ};
+      try{await hhDb.collection('progress').doc(user.uid).set({quizzes:nextQ},{merge:true});renderAnalytics(progressData)}catch(err){console.error(err)}
+    }
+  };
+  panel.append(subBtn,resBox);
+}
+
+function noDayMsg(panel){panel.append(labEl('p','mu','Tasks open on the first day of the course (27 December).'))}
+function showTaskMsg(text){
+  const panel=$('activityPanel'); panel.classList.remove('hide'); panel.innerHTML='';
+  const head=document.createElement('div'); head.className='row-between';
+  const h=document.createElement('h3'); h.textContent='Tasks';
+  const close=document.createElement('button'); close.type='button'; close.className='bt o small'; close.textContent='Close'; close.onclick=()=>panel.classList.add('hide');
+  head.append(h,close); panel.append(head,labEl('p','mu',text));
+}
+
+/* ---------- Code workspace (assignments + challenge) ---------- */
+const sEl=id=>document.getElementById(id);
+const studio={mode:'',items:[],idx:0,drafts:{},inputs:{},results:{},busy:false};
+const asgRec=i=>(((progressData.assignments||{})[activeKey]||{})[String(i)]);
+const chRec=()=>(progressData.challenges||{})[activeKey];
+const studioLocked=()=>studio.mode==='challenge'&&!!(chRec()&&chRec().locked);
+const isDif=d=>['easy','medium','hard'].includes(String(d||'').toLowerCase());
+
+$('openAssignBtn').onclick=()=>{
+  if(!activeKey) return showTaskMsg('Tasks open on the first day of the course (27 December).');
+  const list=((schedule[activeKey]||{}).assignments||[]).slice(0,8);
+  if(!list.length) return showTaskMsg('No assignments published for this day yet.');
+  $('activityPanel').classList.add('hide');
+  openStudio('assignment',list,0);
+};
+$('openChallengeBtn').onclick=()=>{
+  if(!activeKey) return showTaskMsg('Tasks open on the first day of the course (27 December).');
+  const ch=(schedule[activeKey]||{}).challenge;
+  if(!ch||(!ch.title&&!ch.prompt)) return showTaskMsg('No challenge published for this day yet.');
+  $('activityPanel').classList.add('hide');
+  openStudio('challenge',[ch],0);
+};
+
+function studioSaveDraft(){ if(!studio.items.length) return; studio.drafts[studio.idx]=sEl('stCode').value; studio.inputs[studio.idx]=sEl('stInput').value }
+function setStudioBusy(b){ studio.busy=b; sEl('stRun').disabled=b; sEl('stSubmit').disabled=b||studioLocked() }
+function studioGutter(){
+  const ta=sEl('stCode'), n=ta.value.split('\n').length; let t='';
+  for(let k=1;k<=n;k++) t+=k+'\n';
+  sEl('stGutter').textContent=t.replace(/\n$/,''); sEl('stGutter').scrollTop=ta.scrollTop;
+}
+function studioPane(p){
+  sEl('studio').dataset.pane=p;
+  sEl('stTabProblem').setAttribute('aria-selected',p==='problem'); sEl('stTabCode').setAttribute('aria-selected',p==='code');
+}
+function openStudio(mode,items,idx){
+  studio.mode=mode; studio.items=items; studio.idx=idx; studio.drafts={}; studio.inputs={}; studio.results={}; studio.busy=false;
+  sEl('studio').classList.remove('hide'); document.body.classList.add('studio-open');
+  studioPane('problem');
+  sEl('stOut').textContent='Press “Run Code” to see your program’s output here.';
+  HHPython.preload(m=>{sEl('stEngine').textContent=m||''});
+  renderStudio(); sEl('stClose').focus();
+}
+function closeStudio(){ studioSaveDraft(); sEl('studio').classList.add('hide'); document.body.classList.remove('studio-open'); studio.items=[] }
+
+function renderStudio(keepConsole){
+  const i=studio.idx, it=studio.items[i], isCh=studio.mode==='challenge';
+  const rec=isCh?chRec():asgRec(i), locked=studioLocked();
+  sEl('stTitle').textContent='Day '+activeKey+' · '+(isCh?'Coding Challenge':'Assignment '+(i+1)+' of '+studio.items.length);
+  const nav=sEl('stNav'); nav.innerHTML='';
+  if(!isCh&&studio.items.length>1) studio.items.forEach((_,n)=>{
+    const b=labEl('button','',String(n+1)); b.type='button'; b.setAttribute('aria-label','Assignment '+(n+1));
+    if(n===i) b.setAttribute('aria-current','true');
+    b.onclick=()=>{ if(studio.busy||n===studio.idx) return; studioSaveDraft(); studio.idx=n; renderStudio() };
+    nav.append(b);
+  });
+  sEl('stMarks').textContent=isCh?(rec&&rec.locked?(rec.graded?'Marks: '+rec.marks+' / 10':'Submitted'):'10 marks · 1 attempt'):(rec&&rec.firstAttemptDone?'Official: '+r2(officialMarks(rec))+' / 5':'5 marks · not checked yet');
+
+  const left=sEl('stLeft'); left.innerHTML=''; left.scrollTop=0;
+  left.append(labEl('h2','',it.title||(isCh?'Coding Challenge':'Coding Assignment')));
+  const tags=labEl('div','st-tags');
+  tags.append(labEl('span','tag',isCh?'Challenge · 10 marks · 1 attempt':'Assignment '+(i+1)+' · 5 marks'));
+  if(isDif(it.difficulty)) tags.append(labEl('span','tag dif-'+String(it.difficulty).toLowerCase(),it.difficulty));
+  String(it.topic||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>tags.append(labEl('span','tag',x)));
+  left.append(tags,labEl('p','st-desc',it.prompt||''));
+  const tests=isCh?[]:(it.testCases||[]).filter(t=>t&&String(t.expectedOutput||'').trim());
+  const samples=isCh?((it.sampleInput||it.sampleOutput)?[{input:it.sampleInput||'',expectedOutput:it.sampleOutput||''}]:[]):tests.slice(0,2);
+  if(samples.length){
+    left.append(labEl('h3','','Sample Input & Output'));
+    samples.forEach((t,k)=>{const c=labEl('div','st-card');c.append(labEl('div','st-k',(samples.length>1?'SAMPLE '+(k+1)+' · ':'')+'INPUT'),labEl('pre','st-pre',t.input||'(no input)'),labEl('div','st-k','OUTPUT'),labEl('pre','st-pre',t.expectedOutput||'(not given)'));left.append(c)});
+  }
+  if(!isCh&&tests.length>samples.length) left.append(labEl('p','mu small-note',(tests.length-samples.length)+' more hidden test case(s) are also used for marking.'));
+  if(it.constraints){ left.append(labEl('h3','','Constraints')); const c=labEl('div','st-card'); c.append(labEl('pre','st-pre',it.constraints)); left.append(c) }
+  const resBox=labEl('div','st-result'); resBox.id='stResult'; left.append(resBox); paintResult(i,tests,rec);
+
+  const ta=sEl('stCode');
+  ta.value=studio.drafts[i]!==undefined?studio.drafts[i]:(isCh?((rec&&rec.code)||''):((rec&&rec.lastCode)||it.starterCode||''));
+  ta.readOnly=locked; sEl('stReset').disabled=locked;
+  sEl('stInput').value=studio.inputs[i]!==undefined?studio.inputs[i]:(isCh?(it.sampleInput||''):((tests[0]&&tests[0].input)||''));
+  sEl('stSubmit').textContent=isCh?(locked?'Submitted ✓':'Submit (1 attempt)'):'Submit';
+  setStudioBusy(false); studioGutter();
+  if(!keepConsole) sEl('stOut').textContent='Press “Run Code” to see your program’s output here.';
+}
+
+function paintResult(i,tests,rec){
+  const box=sEl('stResult'); box.innerHTML='';
+  const it=studio.items[i];
+  if(studio.mode==='challenge'){
+    if(rec&&rec.locked){
+      box.append(labEl('div','st-big',rec.graded?'Marks: '+rec.marks+' / 10':'Submitted — waiting for mentor marks'));
+      box.append(labEl('p','',rec.graded?(rec.feedback?'Mentor feedback: '+rec.feedback:'Your mentor has marked this challenge.'):'Your answer is locked. No automatic score is shown. Your mentor will give marks out of 10.'));
+    } else {
+      box.append(labEl('div','st-big','One attempt only'));
+      box.append(labEl('p','','Use “Run Code” to practise as often as you like. “Submit” locks your answer immediately and cannot be undone.'));
+    }
+    return;
+  }
+  const r=studio.results[i], N=r?r.res.total:tests.length;
+  const passed=r?r.res.passed:((rec&&rec.firstAttemptDone&&rec.officialPassed!=null)?rec.officialPassed:0);
+  box.append(labEl('div','st-big','Test Cases Passed: '+passed+'/'+N));
+  if(r){
+    if(r.res.passed===r.res.total) triggerCongratsBlast(box);
+    box.append(labEl('p','',r.first?'✔ This is your OFFICIAL mark (1st Submit): '+r.marks+' / 5':'Practice check: '+r.marks+' / 5. Your official mark stays '+r.offMarks+' / 5 (from your 1st Submit).'));
+    const list=labEl('div','st-list');
+    r.res.results.forEach(x=>list.append(labEl('p','',(x.passed?'✅ ':'❌ ')+'Test '+x.idx+': '+(x.passed?'Passed':(x.timedOut?'Time limit exceeded':'Failed')))));
+    box.append(list);
+    const bad=r.res.results.find(x=>!x.passed);
+    if(bad){
+      const det=labEl('div','st-card'); det.append(labEl('div','st-k','FIRST FAILED TEST (TEST '+bad.idx+')'));
+      [['INPUT GIVEN',bad.input||'(none)'],['EXPECTED OUTPUT',bad.expected],['YOUR OUTPUT',bad.actual||'(nothing printed)']].forEach(([k,v])=>{det.append(labEl('div','st-k',k),labEl('pre','st-pre',v))});
+      if(bad.error) det.append(labEl('p','','⚠ '+bad.error));
+      box.append(det);
+    }
+  } else if(rec&&rec.firstAttemptDone){
+    box.append(labEl('p','','Official mark (1st Submit): '+r2(officialMarks(rec))+' / 5 · Checks so far: '+(rec.attempts||1)+'. Press Submit again to practise; your official mark will not change.'));
+  } else {
+    box.append(labEl('p','mu','Not checked yet. “Submit” runs every test case. Your FIRST Submit is your official mark, so use “Run Code” to test first.'));
+  }
+  if(it.explanation&&(r||(rec&&rec.firstAttemptDone))){ const e=labEl('div','st-card'); e.append(labEl('div','st-k','MENTOR’S EXPLANATION'),labEl('p','st-desc',it.explanation)); box.append(e) }
+}
+
+async function studioRun(){
+  if(studio.busy) return;
+  studioSaveDraft(); setStudioBusy(true);
+  const out=sEl('stOut'); out.textContent='Running…';
+  const r=await HHPython.run(sEl('stCode').value,sEl('stInput').value,{timeoutMs:8000,onStatus:m=>{if(m)out.textContent=m}});
+  let text=r.stdout||''; if(r.error) text+=(text&&!text.endsWith('\n')?'\n':'')+'⚠ '+r.error;
+  out.textContent=text||'(no output)'; setStudioBusy(false);
+}
+
+async function studioSubmit(){
+  if(studio.busy) return;
+  studioSaveDraft();
+  if(studio.mode==='challenge') return studioSubmitChallenge();
+  const i=studio.idx, it=studio.items[i], code=sEl('stCode').value, out=sEl('stOut');
+  const tests=(it.testCases||[]).filter(t=>t&&String(t.expectedOutput||'').trim());
+  if(!code.trim()){ out.textContent='Write your code first.'; return }
+  if(!tests.length){ out.textContent='This assignment has no test cases yet, so it cannot be checked. Please tell your mentor. Nothing was recorded.'; return }
+  const before=asgRec(i);
+  if(!(before&&before.firstAttemptDone) && !confirm('Your FIRST Submit is your official mark and cannot be changed later.\n\nTip: use “Run Code” to test your code first.\n\nSubmit and check now?')) return;
+  setStudioBusy(true); out.textContent='Checking your code against '+tests.length+' test case(s)…';
+  const res=await HHPython.grade(code,tests,{timeoutMs:5000,onStatus:m=>{if(m)out.textContent=m}});
+  if(res.engineError){ out.textContent='⚠ '+res.engineError+' Nothing was recorded.'; setStudioBusy(false); return }
+  const cur=asgRec(i), first=!(cur&&cur.firstAttemptDone);
+  const marks=r2(res.passed/res.total*5), allPassed=res.passed===res.total, offMarks=first?marks:r2(officialMarks(cur));
+  studio.results[i]={res,marks,first,offMarks};
+  let saveErr='';
+  if(user){
+    const nextRec={
+      firstAttemptDone:true, officialMarks:offMarks,
+      officialPassed:first?res.passed:(cur.officialPassed??null),
+      total:first?res.total:(cur.total??null),
+      firstAttemptFullPass:first?allPassed:!!cur.firstAttemptFullPass,
+      attempts:((cur&&cur.attempts)||0)+1, lastMarks:marks, bestMarks:Math.max((cur&&cur.bestMarks)||0,marks),
+      allPassed, marks, lastCode:code.slice(0,10000)
+    };
+    const dayMap={...((progressData.assignments||{})[activeKey]||{}),[String(i)]:nextRec};
+    const nextA={...(progressData.assignments||{}),[activeKey]:dayMap};
+    progressData={...progressData,assignments:nextA};
+    try{ await hhDb.collection('progress').doc(user.uid).set({assignments:nextA},{merge:true}); renderAnalytics(progressData) }
+    catch(err){ console.error(err); saveErr=' ⚠ Your result could not be saved. Check your connection and Submit again.' }
+  }
+  renderStudio(true);
+  out.textContent='Passed '+res.passed+' / '+res.total+' test cases · '+(first?'OFFICIAL mark '+marks+' / 5':'practice check '+marks+' / 5 (official stays '+offMarks+' / 5)')+'.'+saveErr+'\nSee the details in the Problem panel.';
+  studioPane('problem'); const rb=sEl('stResult'); if(rb&&rb.scrollIntoView) rb.scrollIntoView({block:'nearest'});
+}
+
+async function studioSubmitChallenge(){
+  const code=sEl('stCode').value, out=sEl('stOut');
+  if(!code.trim()){ out.textContent='Please write your challenge solution before submitting.'; return }
+  if(!confirm('You have only ONE attempt for this challenge. Once submitted it locks and cannot be changed.\n\nSubmit now?')) return;
+  setStudioBusy(true);
+  if(user){
+    const chRecord={locked:true,graded:false,marks:null,code,submittedAt:new Date().toISOString()};
+    const nextC={...(progressData.challenges||{}),[activeKey]:chRecord};
+    progressData={...progressData,challenges:nextC};
+    try{
+      await Promise.all([
+        hhDb.collection('progress').doc(user.uid).set({challenges:nextC},{merge:true}),
+        hhDb.collection('submissions').doc(user.uid+'_'+activeKey+'_challenge').set({
+          uid:user.uid, studentEmail:(user.email||'').toLowerCase(), studentName:profile.name||user.displayName||user.email,
+          tester:profile.tester===true, day:String(activeKey), type:'challenge', code, locked:true, graded:false, marks:null,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        },{merge:true})
+      ]);
+      renderAnalytics(progressData);
+    }catch(err){console.error(err)}
+  }
+  renderStudio(true); out.textContent='Submitted. Your answer is locked and your mentor will give marks out of 10.'; studioPane('problem');
+}
+
+/* editor behaviour: Tab indents, Enter keeps the indentation, Esc leaves the editor */
+function studioInsert(text){
+  const ta=sEl('stCode'); ta.focus();
+  if(!document.execCommand('insertText',false,text)){ const a=ta.selectionStart,b=ta.selectionEnd; ta.setRangeText(text,a,b,'end'); ta.dispatchEvent(new Event('input')) }
+}
+sEl('stCode').addEventListener('keydown',e=>{
+  const ta=e.target; if(ta.readOnly) return;
+  if(e.key==='Escape'){ ta.blur(); return }
+  if(e.key==='Tab'){
+    e.preventDefault();
+    if(!e.shiftKey){ studioInsert('    '); return }
+    const v=ta.value, pos=ta.selectionStart, ls=v.lastIndexOf('\n',pos-1)+1, m=v.slice(ls).match(/^ {1,4}/);
+    if(m){ ta.setSelectionRange(ls,ls+m[0].length); if(!document.execCommand('delete')){ ta.setRangeText('',ls,ls+m[0].length,'end'); ta.dispatchEvent(new Event('input')) } const np=Math.max(ls,pos-m[0].length); ta.setSelectionRange(np,np) }
+    return;
+  }
+  if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    const v=ta.value, pos=ta.selectionStart, ls=v.lastIndexOf('\n',pos-1)+1, line=v.slice(ls,pos), ind=(line.match(/^[ \t]*/)||[''])[0];
+    e.preventDefault(); studioInsert('\n'+ind+(/:\s*$/.test(line)?'    ':''));
+  }
+});
+sEl('stCode').addEventListener('input',studioGutter);
+sEl('stCode').addEventListener('scroll',()=>{sEl('stGutter').scrollTop=sEl('stCode').scrollTop});
+sEl('stRun').onclick=studioRun;
+sEl('stSubmit').onclick=studioSubmit;
+sEl('stClose').onclick=closeStudio;
+sEl('stTabProblem').onclick=()=>studioPane('problem');
+sEl('stTabCode').onclick=()=>studioPane('code');
+sEl('stReset').onclick=()=>{
+  if(studioLocked()||!studio.items.length) return;
+  if(!confirm('Reset the editor? Your current code will be replaced.')) return;
+  const it=studio.items[studio.idx]; sEl('stCode').value=studio.mode==='challenge'?'':(it.starterCode||''); studioSaveDraft(); studioGutter();
+};
+
+const fmtTime=ts=>{const d=ts&&ts.toDate?ts.toDate():null;return d?d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'just now'};
+const seenKey=()=>'hh-doubts-seen-'+(user?user.uid:'');
+const getSeen=()=>{try{return +localStorage.getItem(seenKey())||0}catch(e){return 0}};
+const setSeen=n=>{try{localStorage.setItem(seenKey(),String(n))}catch(e){}};
+const msOf=t=>t&&t.toMillis?t.toMillis():0;
+async function fetchDoubts(){
+  const s=await hhDb.collection('doubts').where('uid','==',user.uid).get();
+  const a=[];s.forEach(d=>a.push({id:d.id,...d.data()}));
+  a.sort((x,y)=>(msOf(y.createdAt)||Date.now())-(msOf(x.createdAt)||Date.now()));
+  return a;
+}
+async function refreshDoubtBadge(){
+  if(!user) return;
+  try{const a=await fetchDoubts(),seen=getSeen(),n=a.filter(d=>d.reply&&msOf(d.repliedAt)>seen).length,b=$('doubtBadge');b.textContent=n?n+' new':'';b.classList.toggle('hide',!n)}catch(e){console.error(e)}
+}
+async function loadDoubts(){
+  const box=$('doubtList');
+  try{
+    const a=await fetchDoubts(); box.innerHTML='';
+    if(!a.length) box.append(labEl('p','mu','You have not asked any doubts yet.'));
+    a.forEach(d=>{
+      const card=labEl('div','notice'); card.style.display='flex'; card.style.flexDirection='column'; card.style.gap='6px';
+      const top=labEl('div','row-between'); top.append(labEl('span','mu small-note','Asked: '+fmtTime(d.createdAt)+(d.day?' · Day '+d.day:'')),labEl('span','tag',d.reply?'Answered':'Waiting for mentor'));
+      const q=labEl('p','',d.question||''); q.style.whiteSpace='pre-wrap';
+      card.append(top,q);
+      if(d.reply){const r=labEl('div','notice');r.append(labEl('b','','Mentor’s reply · '+fmtTime(d.repliedAt)));const rp=labEl('p','',d.reply);rp.style.whiteSpace='pre-wrap';r.append(rp);card.append(r)}
+      box.append(card);
+    });
+    setSeen(Math.max(getSeen(),...a.map(d=>msOf(d.repliedAt)),0)); $('doubtBadge').classList.add('hide');
+  }catch(e){console.error(e);box.innerHTML='';box.append(labEl('p','mu','Could not load your doubts. Please try again.'))}
+}
+$('doubtText').addEventListener('input',()=>{$('doubtCount').textContent=$('doubtText').value.length+' / 2000'});
+$('doubtSend').onclick=async()=>{
+  const q=$('doubtText').value.trim(), m=$('doubtMsg');
+  if(q.length<5){m.textContent='Please write your doubt (at least a few words).';return}
+  if(!user) return;
+  $('doubtSend').disabled=true; m.textContent='Sending…';
+  try{
+    const day=currentDay();
+    await hhDb.collection('doubts').add({uid:user.uid,email:(user.email||'').toLowerCase(),name:profile.name||user.displayName||user.email,day:day?String(day):'',question:q.slice(0,2000),reply:'',status:'open',repliedAt:null,tester:profile.tester===true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    $('doubtText').value=''; $('doubtCount').textContent='0 / 2000'; m.textContent='Sent! Your mentor will reply here.';
+    await loadDoubts();
+  }catch(e){console.error(e);m.textContent='Could not send. Please check your connection and try again.'}
+  $('doubtSend').disabled=false;
+};
+
+
+let LABS={units:[],labs:{}};
+function loadLabs(cb){if(window.HH_LABS){LABS=window.HH_LABS;return cb()}const s=document.createElement('script');s.src='skilllabs.js';s.onload=()=>{LABS=window.HH_LABS||LABS;cb()};s.onerror=()=>showErr('Could not load the Skill Lab questions. Please check your connection and try again.');document.head.append(s)}
+let labKey=null,labQs=[],labI=0,labScore=0,labAnswered=false,labUnitId=null;
+function labEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function openLab(key){const lab=LABS.labs[key];if(!lab)return;labKey=key;labUnitId=null;$('labTitle').textContent=lab.title;$('labDesc').textContent=lab.desc;$('labKind').textContent=lab.kind;$('labUnitName').textContent='Choose a unit';$('labBody').innerHTML='';$('labBody').append(labEl('p','mu','Pick a unit above to start practising. Your practice score is for learning only and is not saved.'));
+ const box=$('labUnits');box.innerHTML='';LABS.units.forEach(([id,name],n)=>{const qs=(lab.questions||{})[id]||[];const b=labEl('button','tag'+(qs.length?'':' soon'),(n+1)+'. '+name+(qs.length?' · '+qs.length+' Q':' · soon'));b.type='button';b.disabled=!qs.length;b.onclick=()=>startUnit(id);box.append(b)});
+ openView('lab');document.querySelectorAll('.sb [data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view==='skilllabs'));window.scrollTo(0,0)}
+function startUnit(id){const lab=LABS.labs[labKey];labUnitId=id;labQs=((lab.questions||{})[id]||[]).slice();for(let i=labQs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[labQs[i],labQs[j]]=[labQs[j],labQs[i]]}labI=0;labScore=0;const un=LABS.units.find(u=>u[0]===id);$('labUnitName').textContent=un?un[1]:'Practice';[...$('labUnits').children].forEach((b,i)=>b.classList.toggle('sel',LABS.units[i][0]===id));renderQ()}
+function renderQ(){const body=$('labBody');body.innerHTML='';if(labI>=labQs.length)return showResult();const q=labQs[labI];labAnswered=false;
+ const head=labEl('div','row-between');head.append(labEl('span','mu','Question '+(labI+1)+' of '+labQs.length),Object.assign(labEl('span','tag','Score '+labScore),{id:'labScore'}));body.append(head);
+ const pr=labEl('p','',q.prompt);pr.style.fontWeight='600';body.append(pr);if(q.code)body.append(labEl('pre','codeblock',q.code));
+ const opts=labEl('div','stack');opts.style.gap='8px';q.options.forEach((o,k)=>{const b=labEl('button','bt o optbtn',o);b.type='button';b.onclick=()=>answerQ(k,q,opts);opts.append(b)});body.append(opts);
+ const fb=labEl('div','notice hide');fb.id='labFb';fb.setAttribute('role','status');body.append(fb);
+ const nx=labEl('button','bt hide',labI+1<labQs.length?'Next question →':'See result');nx.type='button';nx.id='labNext';nx.style.alignSelf='flex-start';nx.onclick=()=>{labI++;renderQ()};body.append(nx)}
+function answerQ(k,q,opts){if(labAnswered)return;labAnswered=true;const ok=k===q.answer;if(ok)labScore++;
+ [...opts.children].forEach((b,i)=>{b.disabled=true;b.style.opacity=1;if(i===q.answer){b.style.borderColor='var(--ok)';b.style.background='rgba(61,220,79,.14)'}else if(i===k){b.style.borderColor='#ff8b8b';b.style.background='rgba(255,139,139,.14)'}});
+ const fb=$('labFb');fb.textContent=(ok?'Correct! ':'Not quite. ')+q.explain;fb.classList.remove('hide');$('labNext').classList.remove('hide');$('labScore').textContent='Score '+labScore}
+function showResult(){const body=$('labBody');body.innerHTML='';const total=labQs.length,pct=Math.round(labScore/total*100);
+ body.append(labEl('div','big-number',labScore+' / '+total));body.append(labEl('p','',pct===100?'Perfect! Brilliant work.':pct>=50?'Good effort. Try again to improve your score.':'Keep going. Mistakes are how we learn. Read the explanations and try again.'));
+ const again=labEl('button','bt','Try this unit again');again.type='button';again.style.alignSelf='flex-start';again.onclick=()=>startUnit(labUnitId);body.append(again)}
+$('labBack').onclick=()=>openView('skilllabs');
+document.querySelectorAll('.lab-card[data-lab]').forEach(c=>{c.onclick=()=>loadLabs(()=>openLab(c.dataset.lab));c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();loadLabs(()=>openLab(c.dataset.lab))}}});
+
+function openView(v){document.querySelectorAll('.view').forEach(x=>x.classList.add('hide'));$('v-'+v).classList.remove('hide');document.querySelectorAll('.sb [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));if(v==='calendar')renderCalendars();if(v==='doubts')loadDoubts()}document.querySelectorAll('.sb [data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openView(b.dataset.open));
+setInterval(()=>{if(user)renderHome()},30000);
+</script></body></html>

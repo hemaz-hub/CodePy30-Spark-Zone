@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Python engine check · HemaZHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>main{max-width:760px;margin:0 auto;padding:24px 18px;display:flex;flex-direction:column;gap:14px}.row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}.row b{display:block}.pass{border-color:var(--ok)}.fail{border-color:#ff6b6b}.verdict{font:700 18px 'Poppins',sans-serif}</style>
+</head>
+<body>
+<main>
+  <h1>Python engine check</h1>
+  <p class="mu">This page tests the same in-browser Python engine your students use for Run Code and Submit. Press the button once on your published website. The first run downloads about 10 MB, so allow up to a minute on a slow connection. This page is not linked anywhere on the site.</p>
+  <div><button class="bt" id="go" type="button">Run the check</button></div>
+  <div id="verdict" class="verdict" role="status" aria-live="polite"></div>
+  <div id="results" style="display:flex;flex-direction:column;gap:10px"></div>
+</main>
+<script src="pyrunner.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const checks=[
+ ['Download and start the Python engine, then print text', async()=>{const r=await HHPython.run('print("hello")','',{timeoutMs:20000,onStatus:()=>{}});if(r.engineError)throw new Error(r.error);if(r.stdout!=='hello\n')throw new Error('Unexpected output: '+JSON.stringify(r.stdout)+' '+r.error)}],
+ ['input() reads the test input (the prompt text is not printed)', async()=>{const r=await HHPython.run('a=int(input("a? "))\nb=int(input())\nprint(a+b)','2\n3',{timeoutMs:10000});if(r.stdout!=='5\n')throw new Error('Expected 5, got '+JSON.stringify(r.stdout)+' '+r.error)}],
+ ['A Python error is reported with its line number', async()=>{const r=await HHPython.run('x=1\nprint(1/0)','',{timeoutMs:10000});if(!/ZeroDivisionError/.test(r.error)||!/line 2/.test(r.error))throw new Error('Got: '+JSON.stringify(r.error))}],
+ ['A correct solution passes every test case', async()=>{const g=await HHPython.grade('n=input()\nprint("Hello, "+n+"!")',[{input:'Asha',expectedOutput:'Hello, Asha!'},{input:'Ravi',expectedOutput:'Hello, Ravi!'}],{timeoutMs:10000});if(g.passed!==2||g.total!==2)throw new Error('Passed '+g.passed+'/'+g.total)}],
+ ['A hard-coded wrong answer does NOT pass every test case', async()=>{const g=await HHPython.grade('print(5)',[{input:'2\n3',expectedOutput:'5'},{input:'10\n-4',expectedOutput:'6'}],{timeoutMs:10000});if(g.passed!==1||g.total!==2)throw new Error('Passed '+g.passed+'/'+g.total+' (expected 1/2)')}],
+ ['An endless loop is stopped after the time limit', async()=>{const r=await HHPython.run('while True:\n    pass','',{timeoutMs:3000});if(!r.timedOut)throw new Error('The loop was not stopped: '+JSON.stringify(r))}],
+ ['The engine recovers and works again after the stopped loop', async()=>{const r=await HHPython.run('print("back")','',{timeoutMs:60000});if(r.stdout!=='back\n')throw new Error('Got '+JSON.stringify(r.stdout)+' '+r.error)}]
+];
+$('go').onclick=async()=>{
+  const btn=$('go'),box=$('results'),v=$('verdict');btn.disabled=true;box.innerHTML='';v.textContent='Running… (the first check downloads the engine)';
+  let bad=0;
+  for(const [name,fn] of checks){
+    const row=document.createElement('div');row.className='row';const body=document.createElement('div');const b=document.createElement('b');b.textContent='… '+name;const d=document.createElement('span');d.className='mu';body.append(b,d);row.append(body);box.append(row);
+    const t0=performance.now();
+    try{await fn();row.classList.add('pass');b.textContent='✅ '+name;d.textContent=Math.round(performance.now()-t0)+' ms'}
+    catch(e){bad++;row.classList.add('fail');b.textContent='❌ '+name;d.textContent=String(e&&e.message||e)}
+  }
+  v.textContent=bad?('❌ '+bad+' check(s) failed. Take a screenshot of this page and send it to your developer.'):'✅ All checks passed. The Python engine works on this website.';
+  btn.disabled=false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function mail() { return request.auth.token.email.lower(); }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(mail())); }
+    function isStudent() { return signedIn() && exists(/databases/$(database)/documents/allowed/$(mail())); }
+
+    match /admins/{id}   { allow read: if signedIn() && id == mail(); allow write: if false; }
+    match /allowed/{id}  { allow read: if signedIn() && (id == mail() || isAdmin()); allow write: if isAdmin(); }
+    match /schedule/{d}  { allow read: if isStudent() || isAdmin(); allow write: if isAdmin(); }
+    match /config/{d}    { allow read: if isStudent() || isAdmin(); allow write: if isAdmin(); }
+    match /progress/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid && isStudent();
+      allow read: if isAdmin();
+    }
+    match /submissions/{docId} {
+      allow create: if isStudent() && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin() || (isStudent() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+    match /doubts/{docId} {
+      allow create: if isStudent() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.reply == ''
+        && request.resource.data.question is string && request.resource.data.question.size() <= 2000;
+      allow read: if isAdmin() || (isStudent() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Public users may submit an interest form, but only authenticated admins can read it.
+    match /interestRegistrations/{registrationId} {
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','email','branch','academicYear','consent','createdAt'])
+        && request.resource.data.keys().hasAll(['name','phone','email','branch','academicYear','consent','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120 && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.branch is string && request.resource.data.branch.size() <= 60
+        && request.resource.data.academicYear is string && request.resource.data.academicYear.size() <= 40
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

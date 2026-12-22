@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070B1A"><title>Free Interest Registration · HemaZHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.wrap{width:min(760px,100%);margin:0 auto;padding:28px 18px 48px}.hero{text-align:center;margin-bottom:22px}.hero .logo{margin-bottom:12px}.hero h1{font-size:clamp(27px,5vw,42px)}.hero p{color:var(--mu)}.panel{background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin:16px 0}.panel h2{font:600 16px 'Poppins';background:var(--hd);color:var(--hdt);padding:13px 18px;margin:0}.inside{padding:20px;display:grid;gap:13px}.field{display:grid;gap:6px}.field label{font-weight:600}.field input,.field select{min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;width:100%}.hint{font-size:12px;color:var(--mu)}.notice{padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);color:var(--mu)}.check{display:flex;gap:10px;align-items:flex-start}.check input{margin-top:5px}.success{display:none;text-align:center;padding:24px}.success.show{display:block}.success .logo{background:var(--ok)}.err{color:#ff8b8b;font-size:13px;min-height:18px}.bt{width:100%}footer{text-align:center;color:var(--mu);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="logo">HH</div><h1>HEMAZ HUB</h1><p>Learn · Code · Build · Grow</p><div class="tag">FIRST BATCH · PYTHON ZERO TO PRO</div></header>
+<section class="panel"><h2>30-Day Python Zero to Pro Challenge</h2><div class="inside">
+<p style="margin:0">28 days of structured learning + 2 days of practical projects. Open to complete beginners and learners from any background.</p>
+<div class="notice"><b>Course begins:</b> 27 December 2026<br><b>Live classes:</b> Daily, 7:00 PM–8:00 PM<br><b>Mentor:</b> Hema Arli<br><b>Course type:</b> Paid training programme</div>
+<p style="margin:0">Learn through live classes, interactive animations, practical coding, individual guidance, structured notes, a 24/7 doubt assistant and project-building support.</p>
+<p style="margin:0">Register your interest for free. The course is paid; HemaZHub will contact you personally to explain the fee and enrollment process. No payment is collected through this form.</p>
+</div></section>
+<section class="panel" id="formPanel"><h2>Free Interest Registration</h2><form class="inside" id="interestForm" novalidate>
+<div class="field"><label for="fullName">Full name *</label><input id="fullName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Enter your full name" required></div>
+<div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit Indian mobile number" required><span class="hint">Enter your 10-digit mobile number without +91.</span></div>
+<div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="example@gmail.com" required></div>
+<div class="field"><label for="emailConfirm">Re-enter email address *</label><input id="emailConfirm" type="email" maxlength="120" autocomplete="off" placeholder="Type the same email again" required><span class="hint">Please check the spelling carefully. Both email entries must match. This checks the address format and spelling, but does not verify mailbox ownership.</span></div>
+<div class="field"><label for="branch">Branch / Department *</label><select id="branch" name="branch" required><option value="">Select your branch</option><option>CSE</option><option>CSE (AI &amp; ML)</option><option>CSE (Data Science)</option>
+     <option>Cybersecurity (CSC)</option>
+    <option>Information Technology (IT)</option>
+    <option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option></select></div>
+<div class="field"><label for="academicYear">Current academic year *</label><select id="academicYear" name="academicYear" required><option value="">Select your current year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduate</option><option>Working Professional</option><option>Other</option></select></div>
+<label class="check"><input id="consent" type="checkbox" required><span>I confirm that these details are correct and I am interested in receiving course information from HemaZHub. I understand that this is a paid course and this free form is only an expression of interest, not paid enrollment.</span></label>
+<div class="err" id="error" role="alert"></div><button class="bt" id="submitBtn" type="submit">Submit free interest registration</button>
+<p class="hint" style="margin:0">Your details are used by HemaZHub to contact you about this course. They are not displayed publicly.</p>
+</form><div class="success" id="success" role="status"><div class="logo">✓</div><h2 style="background:none;color:var(--tx);padding:12px 0">Thank you for your interest!</h2><p>Your interest registration has been received by HemaZHub. No payment has been collected.</p><p>We will contact you to discuss the course, fee and enrollment details.</p><p><b>Your reference ID:</b> <span id="refId"></span></p></div></section>
+<footer>© 2026 HemaZHub · Python Zero to Pro · Questions? Contact HemaZHub through its official channel.</footer>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);const form=$('interestForm');
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;const phonePattern=/^[6-9]\d{9}$/;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();$('error').textContent='';
+ const name=$('fullName').value.trim().replace(/\s+/g,' '),phone=$('phone').value.trim(),email=$('email').value.trim().toLowerCase(),emailConfirm=$('emailConfirm').value.trim().toLowerCase(),branch=$('branch').value,academicYear=$('academicYear').value;
+ if(name.length<2){$('error').textContent='Please enter your full name.';return}
+ if(!phonePattern.test(phone)){$('error').textContent='Enter a valid 10-digit Indian mobile number.';return}
+ if(!emailPattern.test(email)){$('error').textContent='Enter a valid email address.';return}
+ if(email!==emailConfirm){$('error').textContent='The email addresses do not match. Please check and re-enter your email.';return}
+ if(!branch||!academicYear){$('error').textContent='Please select your branch and current academic year.';return}
+ if(!$('consent').checked){$('error').textContent='Please confirm your details and interest before submitting.';return}
+ if(!window.hhDb){$('error').textContent='Registration is temporarily unavailable. Please try again later.';return}
+ const btn=$('submitBtn');btn.disabled=true;btn.textContent='Submitting…';
+ try{
+  const ref=await window.hhDb.collection('interestRegistrations').add({name,phone,email,branch,academicYear,consent:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  form.style.display='none';$('refId').textContent=ref.id.slice(-8).toUpperCase();$('success').classList.add('show');
+ }catch(err){console.error(err);$('error').textContent='We could not save your registration. Please check your connection and try again.';btn.disabled=false;btn.textContent='Submit free interest registration';}
+});
+</script>
+</body></html>

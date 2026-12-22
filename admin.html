@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HemaZHub · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main id="login" class="center">
+  <div class="login">
+    <div class="logo" aria-hidden="true">HH</div>
+    <h1>HemaZHub Admin</h1>
+    <p class="mu">Only the registered admin can open this page.</p>
+    <form id="lf" style="display:flex;flex-direction:column;gap:10px;text-align:left">
+      <label for="lem">Email</label><input type="email" id="lem" autocomplete="username" required>
+      <label for="lpw">Password</label><input type="password" id="lpw" autocomplete="current-password" required>
+      <button class="bt" id="signin" type="submit">Sign in</button>
+    </form>
+    <p id="msg" class="mu" role="status"></p>
+  </div>
+</main>
+
+<div id="app" class="app hide">
+  <nav class="sb" aria-label="Admin">
+    <div class="brand">HemaZHub Admin</div>
+    <button data-view="interest" class="on">Interest Registrations</button>
+    <button data-view="students">Paid Students</button>
+    <button data-view="schedule">Day Topics</button>
+    <button data-view="settings">Live &amp; Recordings</button>
+    <button data-view="activities">Quiz · Tasks · Challenge</button>
+    <button data-view="grading">Challenge Grading</button>
+    <button data-view="analytics">Student Analytics</button>
+    <button data-view="doubts">Student Doubts <span id="adoubtBadge" class="tag hide"></span></button>
+    <div class="sp"></div>
+    <button id="theme">Switch to light</button>
+    <button id="signout">Sign out</button>
+  </nav>
+  <main class="mn">
+    <div class="top"><div><h1>Admin Console</h1><div class="mu">Only you can add, edit or delete. Students are view-only.</div></div><span class="tag" id="count"></span></div>
+
+    <div id="appErr" class="notice err-banner hide" role="alert"></div>
+
+    <section id="v-interest" class="view" style="display:flex;flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Free course-interest registrations</div><div class="cb">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><strong id="interestTotal" style="font-size:26px">0</strong><span class="mu">total interested students</span><button class="bt o" id="refreshInterest" type="button">Refresh</button><button class="bt o" id="exportInterest" type="button">Export CSV</button></div>
+        <div id="interestBreakdown" class="mu">Branch and academic-year breakdown will appear here.</div>
+        <input type="search" id="interestSearch" placeholder="Search name, phone, email, branch or year" aria-label="Search registrations">
+        <div class="mu" id="interestStatus" role="status">Loading registrations…</div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Branch</th><th>Year</th><th>Registered</th></tr></thead><tbody id="interestList"></tbody></table></div>
+      </div></div>
+    </section>
+
+    <section id="v-students" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Add a paid student</div><div class="cb">
+        <label for="nm">Participant name (shown in their portal greeting)</label>
+        <input type="text" id="nm" placeholder="Student name">
+        <label for="em">Student email</label>
+        <input type="email" id="em" placeholder="name@gmail.com">
+        <label for="pw">Password (at least 6 characters). Tell it to the student personally.</label>
+        <div style="display:flex;gap:8px"><input type="text" id="pw" autocomplete="off"><button class="bt o" id="gen" type="button">Make one</button></div>
+        <label class="check"><input type="checkbox" id="isTester"> Test account (can use preview mode to test dates before 27 Dec)</label>
+        <button class="bt" id="add" style="align-self:flex-start">Create student login</button>
+        <div class="mu" id="addmsg" role="status"></div></div></div>
+      <div class="cd"><div class="ch">Students with access</div><div class="cb" style="overflow-x:auto"><table><tbody id="list"></tbody></table></div></div>
+    </section>
+
+    <section id="v-schedule" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Topic for each day (students see it when they tap that date)</div><div class="cb" id="topics"></div>
+        <div class="cb"><button class="bt" id="savetopics" style="align-self:flex-start">Save topics</button><div class="mu" id="tmsg" role="status"></div></div></div>
+    </section>
+
+    <section id="v-settings" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Live classroom &amp; recorded sessions – manage each day</div><div class="cb">
+        <p class="mu">Choose a day, add its Google Meet link and recording details, then publish. The live class runs 6:30–8:30 PM India time and the student’s Attend Live button is open for that window.</p>
+        <label for="sessionDay">Course day</label><select id="sessionDay"></select>
+        <div id="sessionDayBadge" class="notice hide" role="status"></div>
+        <label for="sessionTopic">Session title</label><input type="text" id="sessionTopic" placeholder="e.g. Introduction to Python">
+        <label for="sessionMeet">Google Meet URL</label><input type="url" id="sessionMeet" placeholder="https://meet.google.com/...">
+        <label for="sessionThumbFile">Upload session thumbnail (16:9 recommended)</label><input type="file" id="sessionThumbFile" accept="image/*"><label for="sessionThumb">Or use a hosted thumbnail URL</label><input type="url" id="sessionThumb" placeholder="Optional https:// image URL"><p class="mu">Uploaded images are resized and compressed before being saved with the day’s Firestore record. Keep the original 16:9 design for best results.</p>
+        <label for="sessionVideo">YouTube Private recording URL</label><input type="url" id="sessionVideo" placeholder="https://www.youtube.com/watch?v=...">
+        <label for="sessionRelease">Recording publication date &amp; time (India time)</label><input type="datetime-local" id="sessionRelease">
+        <label for="sessionNotes">Session notes URL (optional)</label><input type="url" id="sessionNotes" placeholder="Paste notes/document URL">
+        <label class="check"><input type="checkbox" id="recordPublished"> Publish recording in student portal</label>
+        <button class="bt" id="saveSession" type="button">Save this day's session</button><div class="mu" id="sessionMsg" role="status"></div>
+      </div></div>
+      <div class="cd"><div class="ch">72-hour access reminder</div><div class="cb"><p>After the portal shows “Session closed”, remove the invited student email addresses from the video's visibility in YouTube Studio. For a genuine missed-session request, manually re-invite the approved email and update the recording publication time / access details here.</p></div></div>
+    </section>
+
+    <section id="v-activities" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Select day to configure Quiz (15), Assignments (8) &amp; Challenge (1)</div><div class="cb">
+        <div class="row-between">
+          <div style="flex:1;min-width:220px"><label for="actDay">Course day</label><select id="actDay"></select></div>
+          <span class="tag" id="actDayTag">Day 1</span>
+        </div>
+        <div id="actMsg" class="mu" role="status"></div>
+      </div></div>
+
+      <div class="cd"><div class="ch">Import from CSV (Quiz · Assignments · Challenge)</div><div class="cb">
+        <p class="mu">Bulk-add content from a spreadsheet saved as CSV. The file is checked first and <b>nothing is saved if any row has a problem</b>, so marks stay correct. Include a <b>day</b> column (1–30) to fill many days at once; without it, the day chosen above is used.</p>
+        <div class="grid2">
+          <div><label for="impType">What are you importing?</label><select id="impType"><option value="quiz">Quiz questions (max 15 per day)</option><option value="assignments">Assignments (max 8 per day, 5 marks each)</option><option value="challenge">Challenge (1 per day, 10 marks)</option></select></div>
+          <div id="impModeBox"><label for="impMode">If the day already has items</label><select id="impMode"><option value="replace">Replace them</option><option value="add">Add to them</option></select></div>
+        </div>
+        <label for="impFile">CSV file</label><input type="file" id="impFile" accept=".csv,text/csv,text/plain">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="bt o" id="impTemplate" type="button">Download template</button>
+          <button class="bt o" id="impCheck" type="button">Check file</button>
+          <button class="bt" id="impGo" type="button" disabled>Import</button>
+        </div>
+        <p class="mu small-note" id="impHelp"></p>
+        <div id="impReport" role="status" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div></div>
+
+      <div class="cd"><div class="ch">Daily Quiz Builder (Up to 15 Questions · 1st Attempt Final Score)</div><div class="cb">
+        <p class="mu">Add up to 15 multiple-choice questions for the selected day. Students can retake for practice, while their first attempt locks in their official quiz score.</p>
+        <div id="adminQuizList" style="display:flex;flex-direction:column;gap:12px"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="bt o" id="addQuizBtn" type="button">+ Add Quiz Question (max 15)</button>
+          <button class="bt" id="saveQuizBtn" type="button">Save Quiz (15 max)</button>
+        </div>
+        <div id="quizSaveMsg" class="mu" role="status"></div>
+      </div></div>
+
+      <div class="cd"><div class="ch">Assignments Builder (Up to 8 Coding Tasks · 5 Marks Each · Test Cases)</div><div class="cb">
+        <p class="mu">Add up to 8 coding assignments per day (5 marks each). Each assignment is checked automatically: the student’s Python is really run on every test case (input → expected output) and their output is compared. The student’s <b>first</b> “Check &amp; Submit” is the official mark (5 × test cases passed ÷ total); later attempts are practice. Give every assignment at least one test case, ideally 3 or more including an edge case. The <b>first two test cases are shown to students as the samples</b>; the rest stay hidden but still count for marks. Text typed for <code>input()</code> prompts is not part of the output, only what <code>print()</code> shows. Spaces at the end of a line and blank lines at the end are ignored; everything else must match exactly.</p>
+        <div id="adminAssignList" style="display:flex;flex-direction:column;gap:14px"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="bt o" id="addAssignBtn" type="button">+ Add Assignment (max 8)</button>
+          <button class="bt" id="saveAssignBtn" type="button">Save Assignments (8 max)</button>
+        </div>
+        <div id="assignSaveMsg" class="mu" role="status"></div>
+      </div></div>
+
+      <div class="cd"><div class="ch">Daily Challenge (1 Problem · 10 Marks · Single Locked Attempt · Manual Grading)</div><div class="cb">
+        <p class="mu">Students get only ONE attempt on the Challenge. Once submitted, it locks with no automated score shown—you assign marks (0–10) individually in Challenge Grading.</p>
+        <label for="chTitle">Challenge title</label>
+        <input type="text" id="chTitle" placeholder="e.g. Strict Logic Challenge: Palindrome & Filter">
+        <label for="chPrompt">Challenge problem statement &amp; strict rules</label>
+        <textarea id="chPrompt" rows="4" class="qbox" placeholder="Describe input format, output format, and strict edge cases..."></textarea>
+        <div class="grid2">
+          <div><label for="chDifficulty">Difficulty tag (optional)</label><select id="chDifficulty"><option value="">None</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+          <div><label for="chTopic">Topic tags (optional, comma separated, max 5)</label><input type="text" id="chTopic" placeholder="e.g. Strings, Loops" maxlength="140"></div>
+        </div>
+        <label for="chConstraints">Constraints (optional, shown to student)</label>
+        <textarea id="chConstraints" rows="2" class="qbox" placeholder="e.g. The word has 1 to 50 lowercase letters."></textarea>
+        <label for="chSampleIn">Sample input (optional, shown to student)</label>
+        <textarea id="chSampleIn" rows="2" class="qbox" placeholder="Optional sample input"></textarea>
+        <label for="chSampleOut">Sample expected output (optional, shown to student)</label>
+        <textarea id="chSampleOut" rows="2" class="qbox" placeholder="Optional sample output"></textarea>
+        <button class="bt" id="saveChallengeBtn" type="button" style="align-self:flex-start">Save Challenge</button>
+        <div id="chSaveMsg" class="mu" role="status"></div>
+      </div></div>
+    </section>
+
+    <section id="v-grading" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Challenge Submissions – Assign Individual Marks (Out of 10)</div><div class="cb">
+        <p class="mu">Review each student's locked single-attempt Challenge submission and assign marks (0 to 10).</p>
+        <div class="row-between">
+          <div style="flex:1;min-width:220px"><label for="gradeDay">Select day</label><select id="gradeDay"></select></div>
+          <button class="bt o" id="refreshGradesBtn" type="button">Refresh submissions</button>
+        </div>
+        <div id="gradeStatus" class="mu" role="status"></div>
+        <div id="gradeList" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div></div>
+    </section>
+    <section id="v-analytics" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Student Analytics</div><div class="cb" style="display:flex;flex-direction:column;gap:12px">
+        <p class="mu">Official marks for every paid student: first quiz attempt, first assignment check and graded challenges. Only admins can see this page.</p>
+        <div id="anSummary" style="font-weight:600"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+          <div style="flex:1;min-width:220px"><label for="anSearch">Search name or email</label><input type="search" id="anSearch"></div>
+          <div><label for="anSort">Sort by</label><select id="anSort"><option value="name">Name</option><option value="high">Highest score</option><option value="low">Lowest score</option></select></div>
+          <button class="bt o" id="anRefresh" type="button">Refresh</button>
+          <button class="bt o" id="anExport" type="button">Export CSV</button>
+        </div>
+        <label><input type="checkbox" id="anTesters"> Include test accounts</label>
+        <div id="anStatus" class="mu" role="status"></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Student</th><th>Overall</th><th>Assignments</th><th>Quizzes</th><th>Challenges</th><th>Details</th></tr></thead><tbody id="anList"></tbody></table></div>
+      </div></div>
+    </section>
+
+    <section id="v-doubts" class="view hide" style="flex-direction:column;gap:16px">
+      <div class="cd"><div class="ch">Student Doubts – reply to each student</div><div class="cb">
+        <p class="mu">Every doubt a student asks appears here, grouped by student. Open a student to see each doubt with the day and the exact time it was asked, then type your reply. Students see your reply under Ask a Doubt.</p>
+        <div class="row-between">
+          <div class="chips"><button class="tag sel" id="dfAll" type="button">All</button><button class="tag" id="dfOpen" type="button">Unanswered only</button></div>
+          <button class="bt o small" id="doubtsRefresh" type="button">Refresh</button>
+        </div>
+        <div id="doubtStatus" class="mu" role="status"></div>
+        <div id="doubtStudents" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="csvimport.js"></script>
+<script src="pyrunner.js"></script>
+<script src="analytics.js"></script>
+<script>
+if (!window.hhAuth || !window.hhDb) {
+  alert("Firebase did not initialize. Check firebase-config.js, Firebase SDK loading, and your web app config.");
+  throw new Error("HemaZHub Firebase services are unavailable.");
+}
+const $ = id => document.getElementById(id);
+const DAY_KEYS = Array.from({length: 30}, (_, i) => String(i + 1));
+function dayLabel(k){ return 'Day ' + k; }
+function errText(what,e){return e&&e.code==='permission-denied'?'Permission denied while loading '+what+'. This tab is not signed in as the admin right now (another tab may have signed in as a student), or the Firestore rules are not published. Press Sign out, then sign in again.':'Could not load '+what+': '+((e&&(e.code||e.message))||'unknown error')}
+function showErr(m){const b=$('appErr');b.textContent=m;b.classList.remove('hide')}
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Switch to light':'Switch to dark';try{localStorage.setItem('hh-theme',t)}catch(e){}}
+let sv='dark';try{sv=localStorage.getItem('hh-theme')||'dark'}catch(e){}setTheme(sv);
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('lf').onsubmit=e=>{e.preventDefault();$('msg').textContent='Signing in...';window.hhAuth.signInWithEmailAndPassword($('lem').value.trim(),$('lpw').value).catch(()=>{$('msg').textContent='Email or password is not correct.'})};
+$('signout').onclick=()=>window.hhAuth.signOut();
+
+window.hhAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(e=>console.warn('Persistence:',e)).then(()=>window.hhAuth.onAuthStateChanged(async u => {
+  if (!u) {
+    $('app').classList.add('hide');
+    $('login').classList.remove('hide');
+    return;
+  }
+
+  try {
+    const adminDoc = await window.hhDb
+      .collection('admins')
+      .doc(u.email.toLowerCase())
+      .get();
+
+    if (!adminDoc.exists) {
+      $('msg').textContent = 'This email is not an admin.';
+      await window.hhAuth.signOut();
+      return;
+    }
+
+    $('login').classList.add('hide');
+    $('app').classList.remove('hide');
+
+    await Promise.all([loadInterestRegistrations(), loadStudents(), loadTopics()]);
+    initSessions();
+    initActivitySelectors();
+    await loadChallengeSubmissions();
+    loadDoubtsAdmin();
+  } catch (e) {
+    console.error('Admin authorization/dashboard error:', e);
+    $('msg').textContent = 'Admin error: ' + (e.code || e.message);
+    showErr('Admin error: ' + (e.code || e.message));
+  }
+}));
+
+let interestRows=[];
+async function loadInterestRegistrations(){
+ const status=$('interestStatus'),body=$('interestList');status.textContent='Loading registrations…';body.innerHTML='';
+ try{
+  const snap=await window.hhDb.collection('interestRegistrations').orderBy('createdAt','desc').get();
+  interestRows=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('interestTotal').textContent=interestRows.length;
+  const countBy=(key)=>{const out={};interestRows.forEach(x=>{const k=x[key]||'Not specified';out[k]=(out[k]||0)+1});return Object.entries(out).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k}: ${v}`).join(' · ')||'None'};
+  $('interestBreakdown').textContent='Branches — '+countBy('branch')+' | Academic years — '+countBy('academicYear');
+  renderInterestRows();status.textContent=interestRows.length+' interest registration(s) loaded.';
+ }catch(err){console.error(err);status.textContent=errText('interest registrations',err);}
+}
+function renderInterestRows(){
+ const q=$('interestSearch').value.trim().toLowerCase(),body=$('interestList');body.innerHTML='';
+ const rows=interestRows.filter(x=>[x.name,x.phone,x.email,x.branch,x.academicYear].join(' ').toLowerCase().includes(q));
+ rows.forEach(x=>{
+  const tr=document.createElement('tr');
+  const date=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleString('en-IN'):'Pending';
+  [x.name,x.phone,x.email,x.branch,x.academicYear,date].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.appendChild(td)});body.appendChild(tr);
+ });
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No matching registrations.';tr.appendChild(td);body.appendChild(tr)}
+}
+$('refreshInterest').onclick=loadInterestRegistrations;
+$('interestSearch').addEventListener('input',renderInterestRows);
+$('exportInterest').onclick=()=>{
+ const cols=['Name','Mobile','Email','Branch','Academic Year','Registered At'];
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const lines=[cols.map(esc).join(','),...interestRows.map(x=>[x.name,x.phone,x.email,x.branch,x.academicYear,x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toISOString():''].map(esc).join(','))];
+ const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hemazhub-interest-registrations.csv';a.click();URL.revokeObjectURL(url);
+};
+
+async function loadStudents(){
+  const list=$('list');
+  try{
+    const s=await window.hhDb.collection('allowed').get(); list.innerHTML='';
+    $('count').textContent=s.size+' students';
+    s.forEach(d=>{
+      const data=d.data(), tr=document.createElement('tr'), td=document.createElement('td'), td2=document.createElement('td');
+      td.textContent=(data.name?data.name+' · ':'')+d.id+(data.tester?' · TEST ACCOUNT':'');
+      td2.style.whiteSpace='nowrap';
+      const tb=document.createElement('button'); tb.className='bt o'; tb.textContent=data.tester?'Remove test mode':'Make test account';
+      tb.onclick=async()=>{try{await window.hhDb.collection('allowed').doc(d.id).set({tester:!data.tester},{merge:true});loadStudents()}catch(e){console.error(e);showErr('Could not change test mode: '+(e.code||e.message))}};
+      const b=document.createElement('button'); b.className='bt o'; b.textContent='Remove access';
+      b.onclick=async()=>{if(confirm('Remove access for '+d.id+'?')){try{await window.hhDb.collection('allowed').doc(d.id).delete();loadStudents()}catch(e){console.error(e);showErr('Could not remove access: '+(e.code||e.message))}}};
+      td2.append(tb,' ',b); tr.append(td,td2); list.append(tr);
+    });
+  }catch(e){console.error(e);showErr(errText('students',e))}
+}
+$('gen').onclick=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let p='';for(let i=0;i<8;i++)p+=c[Math.floor(Math.random()*c.length)];$('pw').value=p};
+$('add').onclick=async()=>{
+  const n=$('nm').value.trim(), e=$('em').value.trim().toLowerCase(), p=$('pw').value, m=$('addmsg'), btn=$('add'), tester=$('isTester').checked;
+  if(!n){m.textContent='Please type the student name.';return}
+  if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent='Please type a valid email.';return}
+  if(p.length<6){m.textContent='Password needs at least 6 characters.';return}
+  btn.disabled=true; m.textContent='Creating...';
+  let existing=false, sec=null, newUid='';
+  try{
+    sec=firebase.initializeApp(firebase.app().options,'second'+Date.now());
+    try{
+      const c=await sec.auth().createUserWithEmailAndPassword(e,p);
+      newUid=c.user.uid;
+      try{await c.user.updateProfile({displayName:n})}catch(x){}
+    }catch(err){
+      if(err.code==='auth/email-already-in-use') existing=true; else throw err;
+    }
+    try{await sec.auth().signOut()}catch(x){}
+    const rec={name:n,addedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(newUid) rec.uid=newUid;
+    if(tester) rec.tester=true;
+    await window.hhDb.collection('allowed').doc(e).set(rec,{merge:true});
+    m.textContent=existing?e+' already had a login. Access is switched on. They can use their old password or the reset link.':'Done. Give '+e+' this password in person: '+p;
+    $('nm').value='';$('em').value='';$('pw').value='';$('isTester').checked=false;loadStudents();
+  }catch(err){
+    console.error(err);
+    m.textContent='Could not finish creating the student: '+(err.code||err.message);
+  }finally{
+    if(sec){try{await sec.delete()}catch(x){}}
+    btn.disabled=false;
+  }
+};
+
+let sessionCache={};
+async function loadTopics(){
+  try{
+    const s=await window.hhDb.collection('schedule').get(); sessionCache={}; s.forEach(d=>sessionCache[d.id]=d.data());
+    const box=$('topics'); box.innerHTML='';
+    for(let i=1;i<=30;i++){
+      const l=document.createElement('label'); l.textContent='Day '+i; l.htmlFor='t'+i;
+      const x=document.createElement('input'); x.type='text'; x.id='t'+i; x.value=(sessionCache[i]||{}).topic||''; x.placeholder='Topic heading'; box.append(l,x);
+    }
+  }catch(e){console.error(e);showErr(errText('day topics',e))}
+}
+$('savetopics').onclick=async()=>{
+  const btn=$('savetopics'), m=$('tmsg'); btn.disabled=true; m.textContent='Saving…';
+  try{
+    const b=window.hhDb.batch();
+    for(let i=1;i<=30;i++) b.set(window.hhDb.collection('schedule').doc(String(i)),{topic:$('t'+i).value.trim()},{merge:true});
+    await b.commit();
+    for(let i=1;i<=30;i++) sessionCache[i]={...(sessionCache[i]||{}),topic:$('t'+i).value.trim()};
+    fillSession();
+    m.textContent='Saved. Meet links, thumbnails and recordings were not changed.';
+  }catch(e){console.error(e);m.textContent='Could not save topics: '+(e.code||e.message)}
+  btn.disabled=false;
+};
+function initSessions(){
+  const sel=$('sessionDay'); sel.innerHTML='';
+  DAY_KEYS.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=dayLabel(k);sel.append(o)});
+  sel.onchange=fillSession; fillSession();
+}
+function fillSession(){
+  const key=$('sessionDay').value, d=sessionCache[key]||{};
+  $('sessionDayBadge').classList.add('hide');
+  $('sessionThumbFile').value='';$('sessionTopic').value=d.topic||'';$('sessionMeet').value=d.meetLink||'';$('sessionThumb').value=d.thumbnailUrl||'';$('sessionVideo').value=d.youtubeUrl||'';$('sessionNotes').value=d.notesUrl||'';$('recordPublished').checked=!!d.recordingPublished;
+  let r=d.releaseAt&&d.releaseAt.toDate?d.releaseAt.toDate():d.releaseAt?new Date(d.releaseAt):null;
+  $('sessionRelease').value=r&&!isNaN(r)?new Date(r.getTime()-r.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+}
+async function compressThumbnail(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const scale=Math.min(1,640/img.width),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);let data=canvas.toDataURL('image/webp',0.72);if(!data.startsWith('data:image/webp'))data=canvas.toDataURL('image/jpeg',0.72);if(data.length>300000){reject(new Error('Thumbnail is still too large after compression. Please use a simpler 16:9 image.'));return}resolve(data)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read this image.'))};img.src=url})}
+$('saveSession').onclick=async()=>{
+  const id=$('sessionDay').value,meet=$('sessionMeet').value.trim(),video=$('sessionVideo').value.trim(),thumb=$('sessionThumb').value.trim(),release=$('sessionRelease').value;
+  for(const [v,label] of [[meet,'Google Meet URL'],[video,'YouTube URL'],[thumb,'thumbnail URL']])if(v&&!/^https:\/\//i.test(v)){$('sessionMsg').textContent=label+' must start with https://';return}
+  let thumbnailData=(sessionCache[id]||{}).thumbnailData||null;
+  try{if($('sessionThumbFile').files[0])thumbnailData=await compressThumbnail($('sessionThumbFile').files[0]);}catch(e){$('sessionMsg').textContent=e.message;return}
+  let data={topic:$('sessionTopic').value.trim(),meetLink:meet,thumbnailUrl:thumb,thumbnailData,youtubeUrl:video,notesUrl:$('sessionNotes').value.trim(),recordingPublished:$('recordPublished').checked,releaseAt:release?firebase.firestore.Timestamp.fromDate(new Date(release)):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  if(release)data.expiresAt=firebase.firestore.Timestamp.fromDate(new Date(new Date(release).getTime()+72*3600000));else data.expiresAt=null;
+  try{await window.hhDb.collection('schedule').doc(id).set(data,{merge:true});sessionCache[id]={...(sessionCache[id]||{}),...data};$('sessionMsg').textContent='Day '+id+' saved. Remember: YouTube Studio invitations/removals are manual.'}catch(e){console.error(e);$('sessionMsg').textContent='Could not save. Check Firestore rules and your connection.'}
+};
+
+/* --- Quiz (15 max), Assignments (8 max with test cases), Challenge (1, 10 marks, single locked attempt) --- */
+let draftQuiz=[], draftAssign=[];
+function initActivitySelectors(){
+  const aSel=$('actDay'), gSel=$('gradeDay');
+  aSel.innerHTML=''; gSel.innerHTML='';
+  DAY_KEYS.forEach(k=>{
+    const o1=document.createElement('option');o1.value=k;o1.textContent=dayLabel(k);aSel.append(o1);
+    const o2=document.createElement('option');o2.value=k;o2.textContent=dayLabel(k);gSel.append(o2);
+  });
+  aSel.onchange=loadDayActivities;
+  gSel.onchange=loadChallengeSubmissions;
+  $('refreshGradesBtn').onclick=loadChallengeSubmissions;
+  loadDayActivities();
+}
+function loadDayActivities(){
+  const key=$('actDay').value, d=sessionCache[key]||{};
+  $('actDayTag').textContent='Day '+key+' · Official Course Day';
+  $('quizSaveMsg').textContent='';$('assignSaveMsg').textContent='';$('chSaveMsg').textContent='';
+  draftQuiz=(Array.isArray(d.quizQuestions)?d.quizQuestions:[]).slice(0,15).map(q=>({
+    prompt: q.prompt||'',
+    options: [q.options?.[0]||'',q.options?.[1]||'',q.options?.[2]||'',q.options?.[3]||''],
+    answer: Number.isInteger(q.answer)?q.answer:0,
+    explain: q.explain||''
+  }));
+  draftAssign=(Array.isArray(d.assignments)?d.assignments:[]).slice(0,8).map(a=>({
+    title: a.title||'',
+    prompt: a.prompt||'',
+    starterCode: a.starterCode||'',
+    explanation: a.explanation||'',
+    difficulty: a.difficulty||'',
+    topic: a.topic||'',
+    constraints: a.constraints||'',
+    testCases: Array.isArray(a.testCases)?a.testCases.map(tc=>({input:tc.input||'',expectedOutput:tc.expectedOutput||''})):[{input:'',expectedOutput:''}]
+  }));
+  const ch=d.challenge||{};
+  $('chTitle').value=ch.title||'';
+  $('chPrompt').value=ch.prompt||'';
+  $('chSampleIn').value=ch.sampleInput||'';
+  $('chSampleOut').value=ch.sampleOutput||'';
+  $('chDifficulty').value=ch.difficulty||'';
+  $('chTopic').value=ch.topic||'';
+  $('chConstraints').value=ch.constraints||'';
+  renderAdminQuiz();
+  renderAdminAssign();
+}
+function renderAdminQuiz(){
+  const box=$('adminQuizList'); box.innerHTML='';
+  if(!draftQuiz.length){const p=document.createElement('p');p.className='mu';p.textContent='No quiz questions added yet for this day (up to 15).';box.append(p);return}
+  draftQuiz.forEach((q,idx)=>{
+    const card=document.createElement('div'); card.className='notice'; card.style.display='flex'; card.style.flexDirection='column'; card.style.gap='8px';
+    const top=document.createElement('div'); top.className='row-between';
+    const b=document.createElement('b'); b.textContent='Question '+(idx+1)+' of '+draftQuiz.length;
+    const del=document.createElement('button'); del.type='button'; del.className='bt o small'; del.textContent='Remove';
+    del.onclick=()=>{draftQuiz.splice(idx,1);renderAdminQuiz()};
+    top.append(b,del); card.append(top);
+    const pr=document.createElement('input'); pr.type='text'; pr.placeholder='Question text'; pr.value=q.prompt;
+    pr.oninput=e=>{q.prompt=e.target.value}; card.append(pr);
+    const grid=document.createElement('div'); grid.className='grid2';
+    q.options.forEach((opt,oi)=>{
+      const inp=document.createElement('input'); inp.type='text'; inp.placeholder='Option '+(oi+1); inp.value=opt;
+      inp.oninput=e=>{q.options[oi]=e.target.value}; grid.append(inp);
+    });
+    card.append(grid);
+    const row=document.createElement('div'); row.className='grid2';
+    const sel=document.createElement('select');
+    [0,1,2,3].forEach(oi=>{const op=document.createElement('option');op.value=oi;op.textContent='Correct Option '+(oi+1);if(q.answer===oi)op.selected=true;sel.append(op)});
+    sel.onchange=e=>{q.answer=+e.target.value};
+    const ex=document.createElement('input'); ex.type='text'; ex.placeholder='Explanation (shown after answering)'; ex.value=q.explain;
+    ex.oninput=e=>{q.explain=e.target.value};
+    row.append(sel,ex); card.append(row);
+    box.append(card);
+  });
+}
+$('addQuizBtn').onclick=()=>{
+  if(draftQuiz.length>=15){$('quizSaveMsg').textContent='Maximum 15 quiz questions allowed per day.';return}
+  draftQuiz.push({prompt:'',options:['','','',''],answer:0,explain:''});
+  renderAdminQuiz();
+};
+$('saveQuizBtn').onclick=async()=>{
+  const key=$('actDay').value, cleaned=draftQuiz.slice(0,15).filter(q=>q.prompt.trim());
+  try{
+    await window.hhDb.collection('schedule').doc(key).set({quizQuestions:cleaned},{merge:true});
+    sessionCache[key]={...(sessionCache[key]||{}),quizQuestions:cleaned};
+    $('quizSaveMsg').textContent='Saved '+cleaned.length+' quiz question(s) for '+dayLabel(key)+'.';
+  }catch(e){console.error(e);$('quizSaveMsg').textContent='Could not save quiz: '+(e.code||e.message)}
+};
+
+function renderAdminAssign(){
+  const box=$('adminAssignList'); box.innerHTML='';
+  if(!draftAssign.length){const p=document.createElement('p');p.className='mu';p.textContent='No assignments added yet for this day (up to 8, 5 marks each).';box.append(p);return}
+  draftAssign.forEach((a,idx)=>{
+    const card=document.createElement('div'); card.className='notice'; card.style.display='flex'; card.style.flexDirection='column'; card.style.gap='8px';
+    const top=document.createElement('div'); top.className='row-between';
+    const b=document.createElement('b'); b.textContent='Assignment '+(idx+1)+' of '+draftAssign.length+' (5 Marks)';
+    const del=document.createElement('button'); del.type='button'; del.className='bt o small'; del.textContent='Remove';
+    del.onclick=()=>{draftAssign.splice(idx,1);renderAdminAssign()};
+    top.append(b,del); card.append(top);
+    const ti=document.createElement('input'); ti.type='text'; ti.placeholder='Assignment title'; ti.value=a.title;
+    ti.oninput=e=>{a.title=e.target.value}; card.append(ti);
+    const pr=document.createElement('textarea'); pr.rows=3; pr.className='qbox'; pr.placeholder='Problem description & instructions'; pr.value=a.prompt;
+    pr.oninput=e=>{a.prompt=e.target.value}; card.append(pr);
+    const st=document.createElement('textarea'); st.rows=3; st.className='qbox'; st.placeholder='Starter code (optional)'; st.value=a.starterCode;
+    st.oninput=e=>{a.starterCode=e.target.value}; card.append(st);
+    const ex=document.createElement('textarea'); ex.rows=2; ex.className='qbox'; ex.placeholder='Explanation / hint (optional, shown to the student after their 1st check)'; ex.value=a.explanation||'';
+    ex.oninput=e=>{a.explanation=e.target.value}; card.append(ex);
+    const meta=document.createElement('div'); meta.className='grid2';
+    const df=document.createElement('select'); df.setAttribute('aria-label','Difficulty tag');
+    [['','Difficulty: none'],['Easy','Easy'],['Medium','Medium'],['Hard','Hard']].forEach(([v,l])=>{const op=document.createElement('option');op.value=v;op.textContent=l;if((a.difficulty||'')===v)op.selected=true;df.append(op)});
+    df.onchange=e=>{a.difficulty=e.target.value};
+    const tp=document.createElement('input'); tp.type='text'; tp.maxLength=140; tp.placeholder='Topic tags (comma separated, max 5)'; tp.value=a.topic||''; tp.setAttribute('aria-label','Topic tags');
+    tp.oninput=e=>{a.topic=e.target.value};
+    meta.append(df,tp); card.append(meta);
+    const cs=document.createElement('textarea'); cs.rows=2; cs.className='qbox'; cs.placeholder='Constraints (optional, shown to the student)'; cs.value=a.constraints||'';
+    cs.oninput=e=>{a.constraints=e.target.value}; card.append(cs);
+    const tcHead=document.createElement('div'); tcHead.className='row-between';
+    const tcLbl=document.createElement('span'); tcLbl.className='mu small-note'; tcLbl.textContent='Test Cases (input → expected output). One input() value per line.';
+    const addTc=document.createElement('button'); addTc.type='button'; addTc.className='bt o small'; addTc.textContent='+ Test case';
+    addTc.onclick=()=>{a.testCases.push({input:'',expectedOutput:''});renderAdminAssign()};
+    tcHead.append(tcLbl,addTc); card.append(tcHead);
+    a.testCases.forEach((tc,tci)=>{
+      const r=document.createElement('div'); r.className='grid2';
+      const inp=document.createElement('textarea'); inp.rows=2; inp.className='qbox'; inp.placeholder='Test '+(tci+1)+' input (one value per line)'; inp.value=tc.input;
+      inp.oninput=e=>{tc.input=e.target.value};
+      const out=document.createElement('textarea'); out.rows=2; out.className='qbox'; out.placeholder='Test '+(tci+1)+' expected output (exactly what print() shows)'; out.value=tc.expectedOutput;
+      out.oninput=e=>{tc.expectedOutput=e.target.value};
+      r.append(inp,out); card.append(r);
+    });
+    box.append(card);
+  });
+}
+$('addAssignBtn').onclick=()=>{
+  if(draftAssign.length>=8){$('assignSaveMsg').textContent='Maximum 8 assignments allowed per day.';return}
+  draftAssign.push({title:'',prompt:'',starterCode:'',explanation:'',difficulty:'',topic:'',constraints:'',testCases:[{input:'',expectedOutput:''}]});
+  renderAdminAssign();
+};
+$('saveAssignBtn').onclick=async()=>{
+  const key=$('actDay').value, msg=$('assignSaveMsg');
+  const cleaned=draftAssign.slice(0,8).filter(a=>a.title.trim()||a.prompt.trim()).map(a=>({
+    title: a.title.trim()||'Assignment',
+    prompt: a.prompt.trim(),
+    starterCode: (a.starterCode||'').replace(/\s+$/,''),
+    explanation: (a.explanation||'').trim(),
+    difficulty: ['Easy','Medium','Hard'].includes(a.difficulty)?a.difficulty:'',
+    topic: (a.topic||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).join(', '),
+    constraints: (a.constraints||'').trim(),
+    testCases: (a.testCases||[]).filter(tc=>tc.expectedOutput.trim()||tc.input.trim()).map(tc=>({input:tc.input.replace(/\s+$/,''),expectedOutput:tc.expectedOutput.replace(/\s+$/,'')}))
+  }));
+  for(let i=0;i<cleaned.length;i++){
+    const problem=HHCsv.checkAssignment(cleaned[i]);
+    if(problem){msg.textContent='Not saved. Assignment '+(i+1)+': '+problem;return}
+  }
+  try{
+    await window.hhDb.collection('schedule').doc(key).set({assignments:cleaned},{merge:true});
+    sessionCache[key]={...(sessionCache[key]||{}),assignments:cleaned};
+    msg.textContent='Saved '+cleaned.length+' assignment(s) for '+dayLabel(key)+'.';
+  }catch(e){console.error(e);msg.textContent='Could not save assignments: '+(e.code||e.message)}
+};
+
+$('saveChallengeBtn').onclick=async()=>{
+  const key=$('actDay').value;
+  const challenge={
+    title: $('chTitle').value.trim(),
+    prompt: $('chPrompt').value.trim(),
+    sampleInput: $('chSampleIn').value,
+    sampleOutput: $('chSampleOut').value,
+    difficulty: $('chDifficulty').value,
+    topic: $('chTopic').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).join(', '),
+    constraints: $('chConstraints').value.trim(),
+    maxMarks: 10,
+    singleAttempt: true
+  };
+  try{
+    await window.hhDb.collection('schedule').doc(key).set({challenge},{merge:true});
+    sessionCache[key]={...(sessionCache[key]||{}),challenge};
+    $('chSaveMsg').textContent='Saved Challenge (10 marks, 1 locked attempt) for '+dayLabel(key)+'.';
+  }catch(e){console.error(e);$('chSaveMsg').textContent='Could not save challenge: '+(e.code||e.message)}
+};
+
+/* --- CSV import (Quiz / Assignments / Challenge) --- */
+const IMP_HELP={
+  quiz:'Columns: day, question, option1, option2, option3, option4, correct, explanation. "correct" is 1-4, A-D, or the exact option text. Options 3 and 4 may be left empty.',
+  assignments:'Columns: day, title, prompt, starter_code, then test cases as input1, output1, input2, output2 ... (up to 20). Every test needs an expected output. In a cell, typing \\n means a new line.',
+  challenge:'Columns: day, title, prompt, sample_input, sample_output. Only one challenge per day. Students\' answers are still marked by you (0-10).'
+};
+let impPlan=null;
+function impReset(){impPlan=null;$('impGo').disabled=true;$('impReport').innerHTML=''}
+function impUpdateType(){const ty=$('impType').value;$('impHelp').textContent=IMP_HELP[ty];$('impModeBox').style.display=ty==='challenge'?'none':'';impReset()}
+$('impType').onchange=impUpdateType;$('impMode').onchange=impReset;$('impFile').onchange=impReset;impUpdateType();
+$('impTemplate').onclick=()=>{const ty=$('impType').value,blob=new Blob([HHCsv.template(ty)],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hemazhub-'+ty+'-template.csv';a.click();URL.revokeObjectURL(url)};
+function impLine(parent,text,cls){const d=document.createElement('div');d.className=cls||'';d.textContent=text;parent.append(d);return d}
+$('impCheck').onclick=async()=>{
+  impReset();const rep=$('impReport'),f=$('impFile').files[0];
+  if(!f){impLine(rep,'Choose a CSV file first.','mu');return}
+  const ty=$('impType').value;let text;
+  try{text=await f.text()}catch(e){impLine(rep,'Could not read the file.','mu');return}
+  const existing={};Object.keys(sessionCache).forEach(k=>existing[k]=sessionCache[k]);
+  const res=HHCsv.build(ty,text,{defaultDay:$('actDay').value,mode:ty==='challenge'?'replace':$('impMode').value,existing});
+  const box=document.createElement('div');box.className='notice';box.style.display='flex';box.style.flexDirection='column';box.style.gap='6px';rep.append(box);
+  if(res.errors.length){
+    const h=impLine(box,'Not imported yet: '+res.errors.length+' problem(s) found. Fix the file and check again.');h.style.color='#ff8b8b';h.style.fontWeight='700';
+    res.errors.slice(0,40).forEach(e=>impLine(box,(e.row?'Row '+e.row+': ':'')+e.msg));
+    if(res.errors.length>40)impLine(box,'… and '+(res.errors.length-40)+' more.','mu');
+  }else if(!res.count){impLine(box,'Nothing to import.')}
+  else{
+    impLine(box,'File is valid: '+res.count+' item(s) across '+Object.keys(res.days).length+' day(s).').style.fontWeight='700';
+    Object.keys(res.days).sort((a,b)=>a-b).forEach(d=>{const x=res.days[d];
+      impLine(box,dayLabel(d)+' — '+(ty==='challenge'?(x.replaces?'replaces the existing challenge':'new challenge'):x.items.length+' new'+(x.kept?', '+x.kept+' kept → '+x.final.length+' total':(res.mode==='replace'&&((sessionCache[d]||{})[ty==='quiz'?'quizQuestions':'assignments']||[]).length?' (replaces '+((sessionCache[d]||{})[ty==='quiz'?'quizQuestions':'assignments']||[]).length+' existing)':''))));});
+    impPlan={ty,res};$('impGo').disabled=false;
+  }
+  if(res.warnings.length){const w=impLine(box,'Notes (not blocking):');w.style.fontWeight='600';res.warnings.slice(0,20).forEach(x=>impLine(box,(x.row?'Row '+x.row+': ':'')+x.msg))}
+};
+$('impGo').onclick=async()=>{
+  if(!impPlan)return;const {ty,res}=impPlan,field=ty==='quiz'?'quizQuestions':ty==='assignments'?'assignments':'challenge',days=Object.keys(res.days);
+  const replacing=ty==='challenge'||res.mode==='replace';
+  if(!confirm('Import '+res.count+' item(s) into '+days.length+' day(s)'+(replacing?' (existing '+(ty==='quiz'?'questions':ty==='assignments'?'assignments':'challenges')+' on those days will be replaced)':'')+'?\n\nDo not replace a day after students have already attempted it: their saved marks would no longer match the questions.'))return;
+  $('impGo').disabled=true;const rep=$('impReport');
+  try{
+    const batch=window.hhDb.batch();
+    days.forEach(d=>batch.set(window.hhDb.collection('schedule').doc(d),{[field]:res.days[d].final},{merge:true}));
+    await batch.commit();
+    days.forEach(d=>{sessionCache[d]={...(sessionCache[d]||{}),[field]:res.days[d].final}});
+    loadDayActivities();impPlan=null;rep.innerHTML='';
+    const ok=impLine(rep,'Imported '+res.count+' item(s) into '+days.length+' day(s). You can review them in the builders below.','notice');ok.style.color='var(--ok)';
+  }catch(e){console.error(e);impLine(rep,'Could not save: '+(e.code||e.message)+'. Nothing was changed.','notice').style.color='#ff8b8b';$('impGo').disabled=false}
+};
+
+/* --- Challenge Grading (Manual marks 0..10 for single locked submission) --- */
+async function loadChallengeSubmissions(){
+  const key=$('gradeDay').value, list=$('gradeList'), st=$('gradeStatus');
+  list.innerHTML=''; st.textContent='Loading challenge submissions…';
+  try{
+    const snap=await window.hhDb.collection('submissions').where('day','==',String(key)).where('type','==','challenge').get();
+    const docs=snap.docs.map(d=>({id:d.id,...d.data()}));
+    st.textContent=docs.length+' locked submission(s) for '+dayLabel(key);
+    if(!docs.length){const p=document.createElement('p');p.className='mu';p.textContent='No student challenge submissions for this day yet.';list.append(p);return}
+    docs.forEach(sub=>{
+      const card=document.createElement('div'); card.className='notice'; card.style.display='flex'; card.style.flexDirection='column'; card.style.gap='8px';
+      const top=document.createElement('div'); top.className='row-between';
+      const who=document.createElement('b'); who.textContent=(sub.studentName||sub.studentEmail||sub.uid)+(sub.tester?' (TEST ACCOUNT)':'')+' · LOCKED ATTEMPT #1';
+      const status=document.createElement('span'); status.className='tag'; status.textContent=sub.graded?'Graded: '+sub.marks+' / 10':'Pending Review';
+      top.append(who,status); card.append(top);
+      const codePre=document.createElement('pre'); codePre.className='codeblock'; codePre.textContent=sub.code||''; card.append(codePre);
+      const row=document.createElement('div'); row.className='grid2';
+      const mk=document.createElement('input'); mk.type='text'; mk.placeholder='Marks out of 10 (0 - 10)'; mk.value=sub.marks!==undefined&&sub.marks!==null?String(sub.marks):'';
+      const fb=document.createElement('input'); fb.type='text'; fb.placeholder='Mentor feedback (optional)'; fb.value=sub.feedback||'';
+      row.append(mk,fb); card.append(row);
+      const saveBtn=document.createElement('button'); saveBtn.type='button'; saveBtn.className='bt small'; saveBtn.style.alignSelf='flex-start'; saveBtn.textContent='Save Marks (out of 10)';
+      saveBtn.onclick=async()=>{
+        const num=Number(mk.value.trim());
+        if(Number.isNaN(num)||num<0||num>10){alert('Enter marks between 0 and 10.');return}
+        try{
+          await window.hhDb.collection('submissions').doc(sub.id).set({marks:num,feedback:fb.value.trim(),graded:true,gradedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+          if(sub.uid){
+            const pRef=window.hhDb.collection('progress').doc(sub.uid);
+            await pRef.set({
+              challenges:{[String(key)]:{marks:num,maxMarks:10,feedback:fb.value.trim(),graded:true}}
+            },{merge:true});
+          }
+          status.textContent='Graded: '+num+' / 10';
+        }catch(err){console.error(err);alert('Could not save marks: '+(err.code||err.message))}
+      };
+      card.append(saveBtn); list.append(card);
+    });
+  }catch(e){console.error(e);st.textContent=errText('challenge submissions',e)}
+}
+
+/* --- Student doubts inbox (mentor replies by text) --- */
+let allDoubts=[], doubtOnlyOpen=false, openDoubtStudent=null;
+const tMs=t=>t&&t.toMillis?t.toMillis():0;
+const fmtT=ts=>{const d=ts&&ts.toDate?ts.toDate():null;return d?d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'just now'};
+function mkEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function updateDoubtBadge(){const n=allDoubts.filter(d=>!d.reply).length,b=$('adoubtBadge');b.textContent=n?n+' new':'';b.classList.toggle('hide',!n)}
+async function loadDoubtsAdmin(){
+  const st=$('doubtStatus'); st.textContent='Loading doubts…';
+  try{
+    const snap=await window.hhDb.collection('doubts').get();
+    allDoubts=snap.docs.map(d=>({id:d.id,...d.data()}));
+    updateDoubtBadge(); renderDoubtStudents();
+  }catch(e){console.error(e);st.textContent=errText('student doubts',e)}
+}
+function renderDoubtStudents(){
+  const box=$('doubtStudents'), st=$('doubtStatus'); box.innerHTML='';
+  const groups={};
+  allDoubts.forEach(d=>{(groups[d.uid]=groups[d.uid]||{uid:d.uid,name:d.name||d.email||d.uid,email:d.email||'',tester:false,items:[]}).items.push(d); if(d.tester)groups[d.uid].tester=true});
+  let list=Object.values(groups);
+  list.forEach(g=>{g.items.sort((a,b)=>(tMs(b.createdAt)||Date.now())-(tMs(a.createdAt)||Date.now()));g.open=g.items.filter(d=>!d.reply).length;g.latest=tMs(g.items[0].createdAt)||Date.now()});
+  if(doubtOnlyOpen) list=list.filter(g=>g.open>0);
+  list.sort((a,b)=>(b.open>0)-(a.open>0)||b.latest-a.latest);
+  const total=allDoubts.length, open=allDoubts.filter(d=>!d.reply).length;
+  st.textContent=total+' doubt(s) from '+Object.keys(groups).length+' student(s) · '+open+' unanswered';
+  if(!list.length){box.append(mkEl('p','mu',doubtOnlyOpen?'No unanswered doubts. 🎉':'No doubts yet.'));return}
+  list.forEach(g=>{
+    const card=mkEl('div','notice'); card.style.display='flex'; card.style.flexDirection='column'; card.style.gap='10px';
+    const top=mkEl('div','row-between');
+    top.append(mkEl('b','',g.name+(g.tester?' (TEST ACCOUNT)':'')+(g.email&&g.email!==g.name?' · '+g.email:'')));
+    const right=mkEl('div','chips');
+    right.append(mkEl('span','tag',g.items.length+' doubt(s)'));
+    if(g.open) right.append(mkEl('span','tag','⏳ '+g.open+' unanswered'));
+    const toggle=mkEl('button','bt o small',openDoubtStudent===g.uid?'Close':'Open'); toggle.type='button';
+    toggle.onclick=()=>{openDoubtStudent=openDoubtStudent===g.uid?null:g.uid;renderDoubtStudents()};
+    right.append(toggle); top.append(right); card.append(top);
+    if(openDoubtStudent===g.uid){
+      g.items.forEach(d=>{
+        const dc=mkEl('div','notice'); dc.style.display='flex'; dc.style.flexDirection='column'; dc.style.gap='8px';
+        const meta=mkEl('div','row-between');
+        meta.append(mkEl('span','mu small-note','Asked: '+fmtT(d.createdAt)+(d.day?' · Day '+d.day:'')),mkEl('span','tag',d.reply?'Answered '+fmtT(d.repliedAt):'Unanswered'));
+        const q=mkEl('p','',d.question||''); q.style.whiteSpace='pre-wrap'; q.style.margin='0';
+        const ta=mkEl('textarea','qbox'); ta.rows=3; ta.maxLength=3000; ta.placeholder='Type your reply to '+g.name+'…'; ta.value=d.reply||'';
+        const msg=mkEl('span','mu small-note','');
+        const send=mkEl('button','bt small',d.reply?'Update reply':'Send reply'); send.type='button'; send.style.alignSelf='flex-start';
+        send.onclick=async()=>{
+          const text=ta.value.trim();
+          if(!text){msg.textContent='Type a reply first.';return}
+          send.disabled=true; msg.textContent='Sending…';
+          try{
+            await window.hhDb.collection('doubts').doc(d.id).update({reply:text,status:'answered',repliedAt:firebase.firestore.FieldValue.serverTimestamp()});
+            d.reply=text; d.status='answered'; d.repliedAt=firebase.firestore.Timestamp.now();
+            updateDoubtBadge(); renderDoubtStudents();
+          }catch(e){console.error(e);msg.textContent='Could not send: '+(e.code||e.message);send.disabled=false}
+        };
+        dc.append(meta,q,ta,send,msg); card.append(dc);
+      });
+    }
+    box.append(card);
+  });
+}
+$('dfAll').onclick=()=>{doubtOnlyOpen=false;$('dfAll').classList.add('sel');$('dfOpen').classList.remove('sel');renderDoubtStudents()};
+$('dfOpen').onclick=()=>{doubtOnlyOpen=true;$('dfOpen').classList.add('sel');$('dfAll').classList.remove('sel');renderDoubtStudents()};
+$('doubtsRefresh').onclick=loadDoubtsAdmin;
+
+/* --- Student analytics (admin only; Firestore rules block students from reading others) --- */
+let anRows=[], anOpen=null;
+async function loadAnalytics(){
+  const st=$('anStatus'); st.textContent='Loading analytics…';
+  try{
+    const db=window.hhDb;
+    const [al,pr,su,dq]=await Promise.all(['allowed','progress','submissions','doubts'].map(c=>db.collection(c).get()));
+    /* Which email does each progress record belong to? */
+    const owner={}, names={};
+    const link=(uid,email,name)=>{if(uid&&email&&!owner[uid]){owner[uid]=String(email).toLowerCase();names[uid]=name||''}};
+    al.forEach(d=>link(d.data().uid,d.id,d.data().name));
+    su.forEach(d=>{const x=d.data();link(x.uid,x.studentEmail,x.studentName)});
+    dq.forEach(d=>{const x=d.data();link(x.uid,x.email,x.name)});
+    pr.forEach(d=>link(d.id,d.data().email,d.data().name));
+    const byEmail={}, unknown=[];
+    al.forEach(d=>{const x=d.data();byEmail[d.id]={name:x.name||d.id,email:d.id,uid:x.uid||'',tester:x.tester===true,data:{}}});
+    pr.forEach(d=>{
+      const p=d.data(), email=owner[d.id], row=email&&byEmail[email];
+      if(row){
+        if(row.uid&&row.uid!==d.id) return;
+        ['quizzes','assignments','challenges'].forEach(k=>row.data[k]={...row.data[k],...p[k]});
+      }else unknown.push({unknown:true,name:(names[d.id]||p.name||'Unidentified account')+(email?' (access removed)':''),email:email||'ID '+d.id,tester:false,data:p});
+    });
+    anRows=Object.values(byEmail).concat(unknown).map((r,i)=>({...r,key:i,s:hhAnalytics.computeStats(r.data)}));
+    st.textContent='Updated '+new Date().toLocaleTimeString('en-IN')+(unknown.length?' · '+unknown.length+' record(s) not matched to a current student':'');
+    renderAnalyticsAdmin();
+  }catch(e){console.error(e);anRows=[];renderAnalyticsAdmin();st.textContent=errText('student analytics',e)}
+}
+function anVisible(){
+  const q=$('anSearch').value.trim().toLowerCase(), sort=$('anSort').value;
+  const rows=anRows.filter(r=>($('anTesters').checked||!r.tester)&&(r.name+' '+r.email).toLowerCase().includes(q));
+  const score=r=>r.s.possible?r.s.pct:null;
+  return rows.sort((a,b)=>{
+    if(sort!=='name'){
+      const x=score(a), y=score(b);
+      if(x===null||y===null){if(x!==y)return x===null?1:-1}
+      else if(x!==y) return sort==='high'?y-x:x-y;
+    }
+    return a.name.localeCompare(b.name);
+  });
+}
+const anAssign=s=>s.aN?hhAnalytics.r2(s.aE)+' / '+s.aP+' ('+s.aN+' done)':'Not started';
+const anQuiz=s=>s.qDays?s.qE+' / '+s.qP+' ('+s.qDays+' day(s))':'Not started';
+const anChal=s=>[s.cN?s.cE+' / '+s.cP:'',s.cPending?s.cPending+' to grade':''].filter(Boolean).join(' · ')||'Not started';
+function renderAnalyticsAdmin(){
+  const body=$('anList'), rows=anVisible(); body.innerHTML='';
+  const counted=anRows.filter(r=>!r.unknown&&($('anTesters').checked||!r.tester)), scored=counted.filter(r=>r.s.possible);
+  const avg=scored.length?Math.round(scored.reduce((n,r)=>n+r.s.pct,0)/scored.length)+'%':'no marks yet';
+  $('anSummary').textContent=counted.length+' student(s) · '+counted.filter(r=>r.s.active).length+' started · Average score: '+avg;
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    const who=mkEl('td'); who.append(mkEl('b','',r.name+(r.tester?' (TEST)':'')),mkEl('div','mu small-note',r.email)); tr.append(who);
+    [r.s.possible?r.s.pct+'%':'No marks yet',anAssign(r.s),anQuiz(r.s),anChal(r.s)].forEach(v=>tr.append(mkEl('td','',v)));
+    const open=anOpen===r.key, btn=mkEl('button','bt o small',open?'Hide days':'Show days'); btn.type='button'; btn.setAttribute('aria-expanded',open);
+    btn.onclick=()=>{anOpen=open?null:r.key;renderAnalyticsAdmin()};
+    const td=mkEl('td'); td.append(btn); tr.append(td); body.append(tr);
+    if(open){
+      const dr=mkEl('tr'), cell=mkEl('td'); cell.colSpan=6; dr.append(cell);
+      const keys=Object.keys(r.s.days).sort((a,b)=>a-b);
+      if(!keys.length) cell.textContent='This student has no marked work yet.';
+      keys.forEach(k=>{
+        const d=r.s.days[k], c=d.challenge;
+        cell.append(mkEl('div','','Day '+k+' — Quiz: '+(d.quiz?d.quiz.earned+' / '+d.quiz.total:'not taken')+' · Assignments: '+(d.aN?hhAnalytics.r2(d.aE)+' / '+d.aN*5:'none')+' · Challenge: '+(c?(c.graded?c.marks+' / 10':'awaiting grade'):'not submitted')));
+      });
+      body.append(dr);
+    }
+  });
+  if(!rows.length){const tr=mkEl('tr'), td=mkEl('td','',anRows.length?'No matching students.':'No students to show.');td.colSpan=6;tr.append(td);body.append(tr)}
+}
+$('anSearch').addEventListener('input',renderAnalyticsAdmin);
+$('anSort').onchange=renderAnalyticsAdmin;
+$('anTesters').onchange=renderAnalyticsAdmin;
+$('anRefresh').onclick=loadAnalytics;
+$('anExport').onclick=()=>{
+  /* A leading = + - @ would run as a formula in a spreadsheet */
+  const esc=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const head=['Name','Email','Overall %','Assignment marks','Assignment max','Quiz marks','Quiz max','Challenge marks','Challenge max','Challenges to grade'];
+  const lines=[head,...anVisible().map(r=>[r.name,r.email,r.s.possible?r.s.pct:'',hhAnalytics.r2(r.s.aE),r.s.aP,r.s.qE,r.s.qP,r.s.cE,r.s.cP,r.s.cPending])].map(l=>l.map(esc).join(','));
+  const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'})), a=document.createElement('a');
+  a.href=url;a.download='hemazhub-student-analytics.csv';a.click();URL.revokeObjectURL(url);
+};
+
+document.querySelectorAll('.sb [data-view]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sb [data-view]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(s=>{s.classList.add('hide');s.style.display=''});
+  const el=$('v-'+b.dataset.view);el.classList.remove('hide');el.style.display='flex';el.style.flexDirection='column';
+  if(b.dataset.view==='grading')loadChallengeSubmissions();
+  if(b.dataset.view==='doubts')loadDoubtsAdmin();
+  if(b.dataset.view==='analytics')loadAnalytics();
+});
+</script>
+</body>
+</html>
